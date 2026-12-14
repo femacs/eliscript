@@ -16,10 +16,10 @@ concurrency:
 jobs:
   macos-arm64-reports:
     name: macOS ARM64 reports
-    runs-on: macos-15
+    runs-on: macos-26
     timeout-minutes: 360
     env:
-      EMACS: elisp
+      EMACS: emacs
       NATIVE_TARGET: arm64-macos
     steps:
       - name: Check out repository
@@ -29,7 +29,7 @@ jobs:
           fetch-depth: 0
       - name: Install pinned FEmacs elisp
         run: |
-          elisp_version=0.0.3
+          elisp_version=0.0.4
           elisp_archive="femacs-v$elisp_version-aarch64-apple-darwin.tar.gz"
           elisp_base="https://github.com/liuchong/femacs/releases/download/v$elisp_version"
           elisp_directory="$RUNNER_TEMP/eliscript-elisp"
@@ -88,20 +88,30 @@ jobs:
           bun --version
           node --version
       - name: Build and prepare the final stage3
-        env:
-          EMACS: emacs
         run: |
           make bootstrap-release
           make verify-bootstrap
           make prepare-release-package
-      - name: Core and transient reports
+      - name: Core report
         continue-on-error: true
         run: |
           set -o pipefail
           bun run benchmark:core -- --output benchmarks/core-performance-macos-arm64.json | tee "$RUNNER_TEMP/core.log"
+      - name: Transient builder report
+        continue-on-error: true
+        run: |
+          set -o pipefail
           bun run benchmark:transient-builders -- --output benchmarks/transient-builder-macos-arm64.json | tee "$RUNNER_TEMP/transient.log"
       - name: Compiler baseline worktrees
         run: |
+          set -euo pipefail
+          fetch_baseline() {
+            local commit=$1
+            git fetch --no-tags --depth=1 origin "$commit"
+          }
+          fetch_baseline a6013833226af047622aceca42d687b6e33e3701
+          fetch_baseline d6822134a187d4247611db56822ef47164a76a61
+          fetch_baseline a123937b275d89e833434e84064e4e120cf5495b
           git worktree add --detach _worktree/performance-baselines/source-map a6013833226af047622aceca42d687b6e33e3701
           git worktree add --detach _worktree/performance-baselines/reader d6822134a187d4247611db56822ef47164a76a61
           git worktree add --detach _worktree/performance-baselines/binary a123937b275d89e833434e84064e4e120cf5495b
@@ -121,10 +131,12 @@ jobs:
       - name: Compiler focused reports
         continue-on-error: true
         run: |
-          bun tools/compiler/indent-benchmark.mjs --output benchmarks/compiler-indent-macos-arm64.json
-          bun tools/compiler/locate-benchmark.mjs --output benchmarks/compiler-locate-macos-arm64.json
-          bun tools/compiler/ir-kind-benchmark.mjs --output benchmarks/compiler-ir-kind-macos-arm64.json
-          bun tools/compiler/runtime-scan-benchmark.mjs --output benchmarks/compiler-runtime-scan-macos-arm64.json
+          status=0
+          bun tools/compiler/indent-benchmark.mjs --output benchmarks/compiler-indent-macos-arm64.json || status=1
+          bun tools/compiler/locate-benchmark.mjs --output benchmarks/compiler-locate-macos-arm64.json || status=1
+          bun tools/compiler/ir-kind-benchmark.mjs --output benchmarks/compiler-ir-kind-macos-arm64.json || status=1
+          bun tools/compiler/runtime-scan-benchmark.mjs --output benchmarks/compiler-runtime-scan-macos-arm64.json || status=1
+          exit "$status"
       - name: HAMT report
         continue-on-error: true
         env:
@@ -155,7 +167,7 @@ jobs:
         env:
           ELISCRIPT_VALUE_STREAM_PROBE_MIB: "256"
         run: |
-          bun run probe:worker-values > benchmarks/worker-value-stream-macos-arm64.json
+          bun run probe:worker-values | jq . > benchmarks/worker-value-stream-macos-arm64.json
       - name: Pack the release artifact
         run: |
           set -o pipefail

@@ -9,7 +9,7 @@ verifiable, and nothing is published until a release is explicitly authorized.
 
 Headless Stage 0 bootstrapping, core strict byte compilation
 (`make byte-compile`), release verification, and Pages builds prefer pinned
-prebuilt FEmacs `elisp v0.0.3` (verified via `SHA256SUMS.txt` on CI, or
+prebuilt FEmacs `elisp v0.0.4` (verified via `SHA256SUMS.txt` on CI, or
 auto-detected on `PATH` ahead of `emacs`). The full-editor / Org compatibility
 baseline (`make byte-compile-org`, `make test-editor`, `make test-applications`,
 and `bin/eliscript-org`) remains pinned **GNU Emacs 32.0.50**. CI builds that
@@ -22,12 +22,12 @@ evidence and do not satisfy current compatibility acceptance.
 
 ## Seed hosts
 
-The published FEmacs `elisp v0.0.3` binaries fix the Apple silicon subprocess
-crash on macOS 15 and later by binding the portable `posix_spawn` file-action
-API. The Intel binary can still misidentify regular files, which stops the seed
-project compiler at its file check.
+The published FEmacs `elisp v0.0.4` binaries include the Apple silicon
+subprocess fix for the macOS 15 and later crash by binding the portable
+`posix_spawn` file-action API and the VM, GC, JIT, and text/JSON optimizations.
+The Intel x86_64 binary is verified on a real Intel macOS host.
 
-For a local build on an Intel Mac, select GNU Emacs explicitly:
+To use GNU Emacs instead of the bundled FEmacs seed host, select it explicitly:
 
 ```sh
 EMACS=emacs make bootstrap-release

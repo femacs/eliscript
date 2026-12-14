@@ -1162,3 +1162,10 @@ Native Portable Set 的两次交错对照均通过，对应基线为 30.15 秒�
 - 同一 Stage 3 制品重新实测表 B 上一轮严格运行中超出 30 秒的 28 对目标与记录。WASM 1/1、Native 25/27 在 30 秒编译、归档及执行合计线内，28/28 与独立 Seed 等价。仍超限的是 Native `wire:node:auto-1` 37.57 秒和 `wire:bun:auto-1` 41.73 秒，其中执行分别为 24.64 秒和 28.00 秒。Native 完整 Reader 制品序列的正式单记录结果独立保存，并在 25.68 秒内完成两次构建请求及原执行。汇总包装在保存 Reader 比较结果后读了一个已清理的归档字段而退出，计时取已保存的矩阵记录。本次只复验此前超限项，其余记录沿用各自制品的原始证据（`694e2df9125a4f2e86e9eeaea9378d3f`、`5252da39d23d426aa195f6c6638b1552`、`3f05f5960cc84292b11eb0a8862a7fd8`）。
 - 当前容量验收沿用公开宿主的动态字节预算。分配器 74/74、持久字面量 20/20、标准库序列 62/62 均在候选上通过，覆盖真实 WASM／Native 与 Bun／Node、紧字节预算下的失败、根保护及回收后恢复。1024 槽探针保留为历史压力诊断（`ec561dad3a6b4953ba7ed477d6920657`）。
 - 同一 355 文件制品重新执行 14/14 份基准。四份 Worker 报告覆盖分析、分析 soak、100,000 条无丢失与无重复的生命周期请求，以及 256 MiB 值流往返，结果与原预算均通过。独立 PERF-02 的 9 个工作负载另有同制品的原门通过回执（`6e40c76a667a41e79cb291282b2fb6c2`）。
+
+### 0.1.6 收尾批次：宿主映射重建与 Seed 0.0.4
+
+- 受管宿主解码持久映射时收到的是一张稠密的扁平键值数组。原路径为每个条目重新构造二元数组，再经 `PersistentHashMap.from` 逐次复制节点。新路径只对超过数组映射边界的稠密映射启用现有 owner-token 瞬态关联，结束后递归清除 owner、冻结节点数组并冻结节点；小映射、对象引用、可运行用户相等或哈希钩子的输入、以及被改写的公开工厂和原型关联仍走原路径。解码器登记在受管宿主实际使用的边界包装上，不作为公开 API。
+- 同一 50,000 对数值键值直接构造的中位数（七轮）为 Node 477.9 → 54.7 毫秒、Bun 1195.8 → 55.7 毫秒；键值内容、迭代顺序、计数、元数据和节点冻结均由新的 provider 回归检查核对。原 50,000 条 `index_by` 与核心协议整例仍按原 5 秒截止单独验收。
+- 正式 Seed 升级为 FEmacs `elisp v0.0.4`。该版本保留 `posix_spawn_file_actions_addchdir_np` 的 macOS 15+ 子进程修复，并包含 VM、GC、JIT、文本/JSON 热路径优化；渲染的 Compatibility、Browser compatibility、Compiler bootstrap and final outputs、Pages 与 Release 工作流及文档同步到 `0.0.4`。本机 Intel macOS 以 `EMACS=/usr/local/bin/elisp` 完成 `bootstrap-backends`、Stage 0→3 冷自举固定点与 `prepare-release-package`；GNU Emacs 32.0.50 重新生成的工具 `.mjs` 摘要与 FEmacs 0.0.4 一致。
+- 临时证据工作流切换到 `macos-26` 并按提交 SHA 取回三份历史编译器基线，Worker 报告使用固定 GNU Emacs 32.0.50；各报告步骤独立执行，Worker 值流报告按 `jq .` 格式化。刷新 stable compatibility corpus 与 compiler parity identity，补齐 public-surface 的 `mapFromDecodedKeyValues` 导出，并修正浏览器兼容工作流契约测试中的 90 分钟预算断言。

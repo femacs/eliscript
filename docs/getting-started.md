@@ -19,9 +19,8 @@ The maintained development baseline requires:
 - Bun 1.4 or newer for the default JavaScript host and development commands.
 
 The headless wrappers select FEmacs `elisp` first when it is on `PATH`. FEmacs
-0.0.3 fixes the Apple silicon subprocess crash on macOS 15 and later. On an
-Intel Mac, FEmacs can still misidentify regular files; run
-`export EMACS=emacs` before the checkout commands there. See the
+0.0.4 includes the Apple silicon subprocess fix for macOS 15 and later. Set
+`EMACS=emacs` to use GNU Emacs instead. See the
 [seed host notes](releasing.md#seed-hosts).
 
 On Ubuntu 24.04, install the host prerequisites and Bun with:
