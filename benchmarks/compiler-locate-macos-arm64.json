@@ -1,6 +1,6 @@
 {
   "format": "eliscript-compiler-locate-benchmark",
-  "generatedAt": "2026-12-10T21:20:13.435Z",
+  "generatedAt": "2026-12-14T18:38:58.268Z",
   "sourceDigest": {
     "algorithm": "sha256",
     "files": [
@@ -42,12 +42,12 @@
       "tools/compiler/controlled-baseline.eli",
       "tools/compiler/controlled-baseline.mjs"
     ],
-    "value": "e749dcecd4642d57d0979ec9e7cfd204023ac1a626f98e5c9313fcd50b8df27a",
+    "value": "3f0de2adb4cc39abeac40f8ad0f038b2cc937a21c92cab0c578e7ac34f85732d",
     "preparedCompiler": {
       "format": "eliscript-prepared-stage3",
       "fixedPointFileCount": 355,
-      "sourceSha256": "2d892421aa9075fb542f6299dc554f425663b7b2f0da5b1d96a18971557c7136",
-      "productSha256": "98d96bc023224ce0753fd11590c31a620b9eeff1c2a877c9e9de39ab9a834138"
+      "sourceSha256": "b570f93d972b0763a2a0f729a171923fbe9612ef8d74b433f4dcccadacccf5d3",
+      "productSha256": "ed31eb99a7880c74b639ea33129355798ebcaeaf2c9901dda3e2c18b1211241f"
     }
   },
   "host": {
@@ -74,12 +74,12 @@
       "bootstrap/compiler/project.eli",
       "bootstrap/compiler/compiler.eli"
     ],
-    "sourceBytes": 634438,
+    "sourceBytes": 634642,
     "programs": 13,
     "artifactFragments": 47,
     "shiftedCases": 33,
     "cases": 80,
-    "textBytes": 1661305,
+    "textBytes": 1661451,
     "marks": 101667
   },
   "parameters": {
@@ -90,38 +90,38 @@
   "validation": {
     "equivalent": true,
     "cases": 80,
-    "checksum": 2679210320
+    "checksum": 2679573276
   },
   "measurements": {
     "optimized": {
       "samplesMs": [
-        112.14979200000005,
-        107.33962500000007,
-        100.47808299999997,
-        109.6372080000001,
-        120.07774999999992,
-        97.08191699999998,
-        120.23741700000028,
-        107.79066599999987,
-        98.21545799999967
+        97.75091599999996,
+        104.00549999999998,
+        101.883333,
+        130.95508399999972,
+        108.87358300000005,
+        111.34045900000001,
+        99.10383300000012,
+        174.90787499999988,
+        145.34220800000003
       ],
-      "medianMs": 107.79066599999987
+      "medianMs": 108.87358300000005
     },
     "reference": {
       "samplesMs": [
-        420.413584,
-        410.6149169999999,
-        390.439083,
-        408.18895799999973,
-        377.13262499999973,
-        407.2320829999999,
-        430.44045800000004,
-        424.87183299999924,
-        393.85783399999946
+        400.8967499999999,
+        383.452583,
+        373.5612090000002,
+        390.87962500000003,
+        372.6957910000001,
+        397.31370800000013,
+        398.5606250000001,
+        415.1992500000001,
+        625.5578749999995
       ],
-      "medianMs": 408.18895799999973
+      "medianMs": 397.31370800000013
     },
-    "speedup": 3.7868673897979273
+    "speedup": 3.649312322163586
   },
   "decision": {
     "minimumSpeedup": 1.75,

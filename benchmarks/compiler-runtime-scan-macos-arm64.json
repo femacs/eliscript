@@ -1,6 +1,6 @@
 {
   "format": "eliscript-compiler-runtime-scan-benchmark",
-  "generatedAt": "2026-12-10T21:19:39.788Z",
+  "generatedAt": "2026-12-14T18:39:46.877Z",
   "sourceDigest": {
     "algorithm": "sha256",
     "files": [
@@ -42,12 +42,12 @@
       "tools/compiler/controlled-baseline.eli",
       "tools/compiler/controlled-baseline.mjs"
     ],
-    "value": "8f279644809b153060a88bff9df93fa8fe8fbffae2263a750e2832af8ff4e1f0",
+    "value": "39c5f9e15c4922d17e749e18a8b34b1c903286fbb8d76c64eaa75a6077e6b52e",
     "preparedCompiler": {
       "format": "eliscript-prepared-stage3",
       "fixedPointFileCount": 355,
-      "sourceSha256": "2d892421aa9075fb542f6299dc554f425663b7b2f0da5b1d96a18971557c7136",
-      "productSha256": "98d96bc023224ce0753fd11590c31a620b9eeff1c2a877c9e9de39ab9a834138"
+      "sourceSha256": "b570f93d972b0763a2a0f729a171923fbe9612ef8d74b433f4dcccadacccf5d3",
+      "productSha256": "ed31eb99a7880c74b639ea33129355798ebcaeaf2c9901dda3e2c18b1211241f"
     }
   },
   "host": {
@@ -74,7 +74,7 @@
       "bootstrap/compiler/project.eli",
       "bootstrap/compiler/compiler.eli"
     ],
-    "sourceBytes": 634438,
+    "sourceBytes": 634642,
     "programs": 14,
     "irNodes": 53639
   },
@@ -91,33 +91,33 @@
   "measurements": {
     "optimized": {
       "samplesMs": [
-        540.2634170000001,
-        353.1790829999991,
-        408.7864160000008,
-        394.1205000000009,
-        365.17395899999974,
-        546.5715829999972,
-        421.5164590000022,
-        415.4697079999969,
-        423.6625839999979
+        333.78208299999983,
+        291.8636659999993,
+        301.246709,
+        479.39274999999907,
+        501.25387500000033,
+        330.1189169999998,
+        341.0257500000007,
+        302.22720800000025,
+        283.14195800000016
       ],
-      "medianMs": 415.4697079999969
+      "medianMs": 330.1189169999998
     },
     "reference": {
       "samplesMs": [
-        3993.431458,
-        2554.514082999999,
-        3523.425958,
-        2404.869458000001,
-        2098.847166999998,
-        2553.964500000002,
-        2611.3384589999987,
-        3263.7481670000016,
-        2896.176292
+        1936.697583,
+        2020.637666,
+        2268.6532499999994,
+        2321.0513339999998,
+        2440.140875000001,
+        2121.419415999999,
+        2069.2846250000002,
+        2239.056916999998,
+        2421.7917080000007
       ],
-      "medianMs": 2611.3384589999987
+      "medianMs": 2239.056916999998
     },
-    "speedup": 6.285267996000369
+    "speedup": 6.782576828216117
   },
   "decision": {
     "minimumSpeedup": 1.25,

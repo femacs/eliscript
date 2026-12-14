@@ -1,6 +1,6 @@
 {
   "format": "eliscript-compiler-binary-comparison-benchmark",
-  "generatedAt": "2026-12-10T21:21:04.345Z",
+  "generatedAt": "2026-12-14T18:38:50.337Z",
   "sourceDigest": {
     "algorithm": "sha256",
     "files": [
@@ -44,12 +44,12 @@
       "tools/compiler/controlled-baseline.eli",
       "tools/compiler/controlled-baseline.mjs"
     ],
-    "value": "6310c4c4feaeccf3fb466f8ed612ece76077035fa045c04d80e93c502445584b",
+    "value": "372de5c3b87916c5f5e5e89a969a631a63f909a22dd83b345f7bba54c83b26fa",
     "preparedCompiler": {
       "format": "eliscript-prepared-stage3",
       "fixedPointFileCount": 355,
-      "sourceSha256": "2d892421aa9075fb542f6299dc554f425663b7b2f0da5b1d96a18971557c7136",
-      "productSha256": "98d96bc023224ce0753fd11590c31a620b9eeff1c2a877c9e9de39ab9a834138"
+      "sourceSha256": "b570f93d972b0763a2a0f729a171923fbe9612ef8d74b433f4dcccadacccf5d3",
+      "productSha256": "ed31eb99a7880c74b639ea33129355798ebcaeaf2c9901dda3e2c18b1211241f"
     }
   },
   "host": {
@@ -80,7 +80,7 @@
       "bootstrap/compiler/project.eli",
       "bootstrap/compiler/compiler.eli"
     ],
-    "sourceBytes": 634438
+    "sourceBytes": 634642
   },
   "parameters": {
     "warmupRounds": 2,
@@ -90,45 +90,45 @@
   "validation": {
     "compiledModules": 13,
     "validSourceMaps": 13,
-    "baselineBytes": 1012074,
-    "optimizedBytes": 839382,
-    "baselineChecksum": 11661726,
-    "optimizedChecksum": 10672350
+    "baselineBytes": 1012147,
+    "optimizedBytes": 839455,
+    "baselineChecksum": 11663400,
+    "optimizedChecksum": 10674024
   },
   "measurements": {
     "baseline": {
       "samplesMs": [
-        3685.19525,
-        3169.4699170000004,
-        3406.371292,
-        3649.384667000002,
-        3558.1279170000016,
-        3989.390542000001,
-        4261.4361249999965,
-        3609.2893330000006,
-        3823.406458999998,
-        3127.7077079999945,
-        3392.0447080000013
+        3586.8005000000003,
+        3094.9733340000002,
+        3522.773874999999,
+        4210.282333000003,
+        3335.3619580000013,
+        2932.4590409999983,
+        3113.5833329999987,
+        2917.6280839999963,
+        2946.7532920000012,
+        2924.2282080000004,
+        3274.863249999995
       ],
-      "medianMs": 3609.2893330000006
+      "medianMs": 3113.5833329999987
     },
     "optimized": {
       "samplesMs": [
-        742.6805409999997,
-        665.9874999999993,
-        742.0866669999996,
-        844.874917000001,
-        732.5126249999994,
-        623.327792,
-        793.4064169999983,
-        605.8644170000043,
-        680.1175000000003,
-        606.023874999999,
-        825.6481249999997
+        1191.486833,
+        708.9154579999995,
+        717.5642920000009,
+        660.8272080000006,
+        555.6365829999995,
+        687.1470829999998,
+        657.4784580000014,
+        526.9477909999987,
+        516.1013749999984,
+        474.6218749999971,
+        653.6435840000049
       ],
-      "medianMs": 732.5126249999994
+      "medianMs": 657.4784580000014
     },
-    "speedup": 4.927272527214126
+    "speedup": 4.73564311516955
   },
   "decision": {
     "minimumSpeedup": 1.15,
