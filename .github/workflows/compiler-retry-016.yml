@@ -3,8 +3,6 @@ name: Compiler report retry 0.1.6
 
 on:
   workflow_dispatch:
-  push:
-    branches: [codex/eliscript-016-release]
 
 permissions:
   contents: read
