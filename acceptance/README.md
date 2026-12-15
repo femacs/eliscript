@@ -20,10 +20,12 @@ projections of that verified run plus [`defects.json`](defects.json). They are
 the final artifact shape, not a declaration that the current candidate passed.
 
 The current retained core audit records all 35 mandatory criteria passing with
-zero incomplete and zero failed criteria. Required compatibility evidence is
-recorded directly on macOS arm64 with Emacs 29.4 and 30.2. Missing Linux x64
-target reports remain visible but optional. No hosted provider, container, or
-virtual machine supplies acceptance evidence.
+zero incomplete and zero failed criteria. Its exact platform, toolchain, source
+commit and tree are recorded in the run JSON. Required compatibility evidence is
+retained under `matrix/` for the single contracted macOS arm64 Emacs 32.0.50
+cell; Linux x64 and Linux arm64 remain visible optional targets. The local
+AC-03 diagnostic and AC-07 repeated-determinism evidence groups retain their own
+provenance and are not substituted by a hosted run.
 
 Human-readable [platform records](platforms/README.md) summarize the retained
 macOS reports and the supplemental Linux arm64 validation performed in a

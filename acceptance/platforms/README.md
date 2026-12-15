@@ -12,11 +12,12 @@ compatibility contract remain authoritative for the formal local matrix.
 
 | System | Architecture | Role | Emacs | Result | Record |
 | --- | --- | --- | --- | --- | --- |
-| macOS | arm64 | Required acceptance platform | 29.4, 30.2 | 2/2 formal cells pass | [macOS arm64](macos-arm64.md) |
-| Linux | x64 | Maintained optional target | 29.4, 30.2 | No retained formal report | [Linux](linux.md#linux-x64-matrix-status) |
-| Linux | arm64 | Supplemental local validation | 29.4, 30.2 | 2/2 full executions pass | [Linux](linux.md#linux-arm64-lima-validation) |
+| macOS | arm64 | Required acceptance platform | 32.0.50 | 1/1 formal cell pass | [macOS arm64](macos-arm64.md) |
+| Linux | x64 | Maintained optional target | 32.0.50 | No retained formal report | [Linux](linux.md#linux-x64-matrix-status) |
+| Linux | arm64 | Maintained optional target | 32.0.50 | No retained formal report | [Linux](linux.md#linux-arm64-matrix-status) |
 
-The Linux arm64 result is intentionally not counted as a Linux x64 result.
+The historical Linux arm64 29.4/30.2 supplemental run is preserved in the
+linked Linux record for provenance; it is not a current 32.0.50 matrix cell.
 Architecture and evidence class are part of every claim.
 
 ## Evidence Classes
@@ -40,5 +41,5 @@ bun tools/compatibility/matrix.mjs --verify-all
 bun tools/acceptance/finalize.mjs --verify --require-pass
 ```
 
-The expected matrix summary is two of two required macOS cells complete, with
-both optional Linux x64 cells still reported as missing.
+The expected matrix summary is one of one required macOS arm64 cell complete,
+with both optional Linux x64 and Linux arm64 cells still reported as missing.

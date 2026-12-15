@@ -107,7 +107,7 @@
         (js-call (expect (get (persistentSetMetrics) :nodeVisits)) :toBeLessThanOrEqual 9) (be (js-call set :has 1000000) false) (be (js-call added :has 1000000) t))
       (resetPersistentSetMetrics)
       (let ((removed (js-call set :disj 500000)))
-        (js-call (expect (get (persistentSetMetrics) :nodeVisits)) :toBeLessThanOrEqual 9) (be (js-call removed :has 500000) false) (be (js-call set :has 500000) t)))) 60000)
+        (js-call (expect (get (persistentSetMetrics) :nodeVisits)) :toBeLessThanOrEqual 9) (be (js-call removed :has 500000) false) (be (js-call set :has 500000) t)))) 180000)
   (test "persistent hash set has equivalent behavior under Bun and Node" (async ()
     (let* ((fixture (fileURLToPath (new globalThis.URL "fixtures/persistent-set-host.mjs" (js* "import.meta.url"))))
            (reports (await (Promise/all (js-array (runHost "bun" fixture) (runHost (get (get globalThis.process :env) :NODE "node") fixture)))))

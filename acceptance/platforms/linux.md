@@ -4,25 +4,27 @@
 [Compatibility contract](../../contracts/compatibility-matrix.json) |
 [Acceptance profile](../../specs/0179-local-acceptance-compatibility-profile.md)
 
-The compatibility contract targets Linux x64. A separate Linux arm64 run was
-completed in a temporary local Lima instance to exercise the compiler, runtime,
-standard library, Emacs integration, command-line tools, and application
-validation on a native Linux architecture.
+The compatibility contract targets Linux x64 and Linux arm64 as optional
+platforms with Emacs 32.0.50. Neither optional cell has a retained current
+formal report:
+
+- `linux-x64-emacs-32.0.50`
+- `linux-arm64-emacs-32.0.50`
 
 ## Linux x64 Matrix Status
 
-The two formal Linux x64 cells are optional and currently have no retained
-reports:
+A software-emulated x64 trial did not complete the historical full suite within
+the fixed 30-minute command budget, so no x64 report was retained and no Linux
+x64 pass is claimed. This remains a visible compatibility coverage gap, not a
+blocker for the current macOS-required acceptance profile.
 
-- `linux-x64-emacs-29.4`
-- `linux-x64-emacs-30.2`
+## Linux arm64 Matrix Status
 
-A software-emulated x64 trial did not complete the full suite within the fixed
-30-minute command budget, so no x64 report was retained and no Linux x64 pass is
-claimed. This remains a visible compatibility coverage gap, not a blocker for
-the current macOS-required acceptance profile.
+No current 32.0.50 arm64 matrix report is retained. The historical supplemental
+run below used Emacs 29.4 and 30.2 and is retained only for portability
+provenance.
 
-## Linux arm64 Lima Validation
+## Historical Linux arm64 Lima Validation
 
 The supplemental run used a fresh Ubuntu 24.04 LTS arm64 instance and source
 commit `71c6949ef5b3f52e7296f708695728d09818a48b`. The instance was removed after
