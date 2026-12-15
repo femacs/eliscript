@@ -88,3 +88,10 @@ jobs:
             acceptance/runs/m13-01.json
             acceptance/runs/m13-01.md
           if-no-files-found: warn
+      - name: Upload acceptance test diagnostics
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: acceptance-016-test-results
+          path: .eliscript-cache/test-results/
+          if-no-files-found: warn
