@@ -114,6 +114,23 @@ rejecting material regressions:
 | Persistent workload cold | 80 ms | 120 ms | 2.00x |
 | Persistent workload warm | 30 ms | 45 ms | 2.00x |
 
+For review continuity, the previously retained arm64 reference-host budgets
+superseded by this authorized x64 re-baseline were:
+
+| Metric | Median maximum | Any-run maximum | Spread maximum |
+| --- | ---: | ---: | ---: |
+| Compiler module load | 8 ms | 15 ms | 2.00x |
+| Compiler cold corpus | 200 ms | 300 ms | 1.50x |
+| Compiler warm corpus | 125 ms | 180 ms | 1.50x |
+| Clean project build | 25 ms | 40 ms | 2.00x |
+| No-op project build | 4 ms | 8 ms | 2.50x |
+| Incremental project build | 5 ms | 10 ms | 2.50x |
+| Worker startup | 35 ms | 60 ms | 2.00x |
+| Worker cold end-to-end | 20 ms | 35 ms | 2.00x |
+| Worker warm end-to-end | 6 ms | 10 ms | 2.00x |
+| Persistent workload cold | 35 ms | 60 ms | 1.75x |
+| Persistent workload warm | 25 ms | 40 ms | 1.75x |
+
 A metric passes only when all three constraints pass. Changing a budget is a
 contract change: it requires a written rationale, a new three-run baseline,
 and review of correctness and source identity. The historical arm64 budgets

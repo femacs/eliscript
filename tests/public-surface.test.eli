@@ -23,7 +23,7 @@
           :ir (js-object :nodeKinds 58) :commands (js-object :commands 11 :options 67)
           :schemas (js-object :total 26) :adapters (js-object :adapters 9 :exports 31)
           :platformPackages (js-object :packages 11 :exports 155)
-          :runtimeModules (js-object :modules 46 :exports 535 :public 33 :internal 13)
+          :runtimeModules (js-object :modules 46 :exports 536 :public 33 :internal 13)
           :standardLibrary (js-object :modules 60 :exports 1689)
           :emacs (js-object :functions 163 :records 49 :publicRecords 28 :internalRecords 21)))
       ;; The new counts correspond to declared foreign-protocol boundaries.
