@@ -18,7 +18,7 @@
   (defun raises (operation message) (js-call (expect operation) :toThrow message))
   (test "retained core performance report preserves measured evidence and budgets" (async ()
     (let ((report (validateCoreBenchmarkReport (await (readReport)))))
-      (match (get report :host) (js-object :platform "darwin" :architecture "arm64"))
+      (match (get report :host) (js-object :platform "darwin" :architecture "x64"))
       (same (get report :parameters) CORE_BENCHMARK_PARAMETERS) (same (get report :thresholds) CORE_BENCHMARK_THRESHOLDS)
       (js-call (expect (get report :runs)) :toHaveLength 3)
       (same (Object/keys (get report :summary)) (Object/keys CORE_BENCHMARK_THRESHOLDS))

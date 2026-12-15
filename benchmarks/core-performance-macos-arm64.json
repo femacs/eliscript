@@ -1,10 +1,10 @@
 {
   "format": "eliscript-core-performance-benchmark",
-  "generatedAt": "2026-12-07T03:28:18.873Z",
+  "generatedAt": "2026-12-15T05:36:45.915Z",
   "host": {
     "platform": "darwin",
-    "architecture": "arm64",
-    "operatingSystem": "Darwin 27.2.0",
+    "architecture": "x64",
+    "operatingSystem": "Darwin 25.6.0",
     "bunVersion": "1.4.5",
     "emacsVersion": "32.0.50"
   },
@@ -21,138 +21,138 @@
     "compiler.moduleLoad": {
       "maximumMedianMs": 8,
       "maximumRunMs": 15,
-      "maximumSpreadRatio": 2
+      "maximumSpreadRatio": 4
     },
     "compiler.coldCorpus": {
-      "maximumMedianMs": 200,
-      "maximumRunMs": 300,
-      "maximumSpreadRatio": 1.5
+      "maximumMedianMs": 1300,
+      "maximumRunMs": 1800,
+      "maximumSpreadRatio": 2.5
     },
     "compiler.warmCorpus": {
-      "maximumMedianMs": 125,
-      "maximumRunMs": 180,
-      "maximumSpreadRatio": 1.5
+      "maximumMedianMs": 650,
+      "maximumRunMs": 900,
+      "maximumSpreadRatio": 2.5
     },
     "build.clean": {
-      "maximumMedianMs": 25,
-      "maximumRunMs": 40,
-      "maximumSpreadRatio": 2
+      "maximumMedianMs": 250,
+      "maximumRunMs": 1000,
+      "maximumSpreadRatio": 6
     },
     "build.noOp": {
-      "maximumMedianMs": 4,
-      "maximumRunMs": 8,
+      "maximumMedianMs": 45,
+      "maximumRunMs": 65,
       "maximumSpreadRatio": 2.5
     },
     "build.incremental": {
-      "maximumMedianMs": 5,
-      "maximumRunMs": 10,
+      "maximumMedianMs": 50,
+      "maximumRunMs": 70,
       "maximumSpreadRatio": 2.5
     },
     "worker.startup": {
-      "maximumMedianMs": 35,
-      "maximumRunMs": 60,
-      "maximumSpreadRatio": 2
+      "maximumMedianMs": 200,
+      "maximumRunMs": 300,
+      "maximumSpreadRatio": 2.5
     },
     "worker.coldEndToEnd": {
-      "maximumMedianMs": 20,
-      "maximumRunMs": 35,
-      "maximumSpreadRatio": 2
+      "maximumMedianMs": 60,
+      "maximumRunMs": 90,
+      "maximumSpreadRatio": 2.5
     },
     "worker.warmEndToEnd": {
-      "maximumMedianMs": 6,
-      "maximumRunMs": 10,
-      "maximumSpreadRatio": 2
+      "maximumMedianMs": 12,
+      "maximumRunMs": 18,
+      "maximumSpreadRatio": 2.5
     },
     "workload.cold": {
-      "maximumMedianMs": 35,
-      "maximumRunMs": 60,
-      "maximumSpreadRatio": 1.75
+      "maximumMedianMs": 80,
+      "maximumRunMs": 120,
+      "maximumSpreadRatio": 2
     },
     "workload.warm": {
-      "maximumMedianMs": 25,
-      "maximumRunMs": 40,
-      "maximumSpreadRatio": 1.75
+      "maximumMedianMs": 30,
+      "maximumRunMs": 45,
+      "maximumSpreadRatio": 2
     }
   },
   "runs": [
     {
       "compiler": {
         "sourceCount": 13,
-        "outputBytes": 1779223,
-        "outputDigest": "c29201437a9e570d73639353ce40ed8a765af5e91bfa1704657643f7d7d1f624",
-        "moduleLoadMs": 0.08100000000000307,
-        "coldCorpusMs": 93.64879200000001,
+        "outputBytes": 1779004,
+        "outputDigest": "4f5961ec4ea177bb9bbc2d91c0d3bbc9b7e89cf387315959e92f468c33106ac0",
+        "moduleLoadMs": 0.22771099999999933,
+        "coldCorpusMs": 350.935192,
         "warmSamplesMs": [
-          46.85437500000003,
-          43.508916,
-          44.25637500000005,
-          46.59333299999997,
-          49.266459,
-          46.051166999999964,
-          48.94079099999999
+          232.35047299999997,
+          165.130717,
+          156.73692699999992,
+          148.80230000000006,
+          242.0556979999999,
+          167.08433999999988,
+          158.87355600000024
         ],
-        "warmMedianMs": 46.59333299999997,
+        "warmMedianMs": 165.130717,
         "deterministic": true
       },
       "build": {
         "moduleCount": 4,
-        "cleanMs": 15.339417000000026,
+        "cleanMs": 45.04476399999976,
         "noOpSamplesMs": [
-          3.289666000000011,
-          2.8227920000000495,
-          2.703916999999933,
-          2.7102080000000797,
-          2.6310410000000957,
-          2.5714169999999967,
-          2.53774999999996
+          12.535157000000254,
+          11.91783499999974,
+          11.600996000000123,
+          11.15720999999985,
+          11.576824000000215,
+          13.275098999999955,
+          11.389286999999968
         ],
-        "noOpMedianMs": 2.703916999999933,
+        "noOpMedianMs": 11.600996000000123,
         "incrementalSamplesMs": [
-          3.2626670000000786,
-          3.071916000000101,
-          3.1127910000000156,
-          2.971834000000058,
-          2.975584000000026,
-          2.917500000000018,
-          2.884290999999962
+          12.434838000000127,
+          13.06069400000024,
+          14.8695459999999,
+          12.34348799999998,
+          12.354607000000215,
+          12.517607000000226,
+          12.36104000000023
         ],
-        "incrementalMedianMs": 2.975584000000026,
+        "incrementalMedianMs": 12.434838000000127,
         "exactDecisions": true
       },
       "worker": {
         "checksum": 455649481,
-        "compileMs": 8.899927139282227,
-        "startupMs": 19.51313018798828,
+        "compileMs": 25.416851043701172,
+        "startupMs": 69.77200508117676,
         "emacsSamplesMs": [
-          14.107942581176758,
-          14.410972595214844,
-          21.561861038208008,
-          14.045000076293945,
-          14.219999313354492,
-          21.628856658935547,
-          14.07480239868164
+          48.64501953125,
+          49.81493949890137,
+          65.93894958496094,
+          48.20609092712402,
+          49.659013748168945,
+          82.53192901611328,
+          58.33792686462402
         ],
-        "emacsMedianMs": 14.219999313354492,
-        "coldEndToEndMs": 6.000995635986328,
-        "coldWorkerMs": 4.2549170000000025,
-        "coldModuleLoadMs": 1.4595829999999985,
-        "coldExecutionMs": 2.3203330000000015,
+        "emacsMedianMs": 49.81493949890137,
+        "coldEndToEndMs": 19.603967666625977,
+        "coldWorkerMs": 11.947578000000007,
+        "coldModuleLoadMs": 5.950997000000001,
+        "coldExecutionMs": 4.046521999999996,
         "warmEndToEndSamplesMs": [
-          1.851797103881836,
-          1.7518997192382812,
-          1.7008781433105469,
-          1.0638236999511719,
-          1.0769367218017578,
-          1.127004623413086,
-          1.110076904296875
+          3.2448768615722656,
+          2.8209686279296875,
+          3.0641555786132812,
+          4.874944686889648,
+          2.7549266815185547,
+          2.7620792388916016,
+          2.526998519897461
         ],
-        "warmEndToEndMedianMs": 1.127004623413086,
-        "warmWorkerMedianMs": 0.8744170000000011,
-        "warmExecutionMedianMs": 0.8462500000000013,
-        "warmTransportAndClientMedianMs": 0.2525876234130848,
-        "warmSerializationMedianMs": 0.0015000000000000568,
-        "warmExecutionSpeedup": 16.803544240300702,
-        "warmEndToEndSpeedup": 12.617516395176645,
+        "warmEndToEndMedianMs": 2.8209686279296875,
+        "warmWorkerMedianMs": 2.053336999999999,
+        "warmExecutionMedianMs": 1.9409430000000043,
+        "warmTransportAndClientMedianMs": 0.7676316279296884,
+        "warmSerializationMedianMs": 0.006489999999999441,
+        "warmExecutionSpeedup": 25.66532839908295,
+        "warmEndToEndSpeedup": 17.658806626098716,
         "equivalentToEmacs": true
       },
       "workload": {
@@ -161,98 +161,98 @@
         "keyCount": 1000,
         "countPerKey": 100,
         "resultHash": 1700863892,
-        "coldMs": 5.679875000000152,
+        "coldMs": 18.282610999999633,
         "warmSamplesMs": [
-          1.7766249999999673,
-          1.8642500000000837,
-          2.438833999999815,
-          1.6852499999999964,
-          1.6831660000000284,
-          1.6632079999999405,
-          1.69791599999985
+          6.768522000000303,
+          6.267135000000053,
+          6.904277000000093,
+          5.196219000000383,
+          5.081377999999859,
+          7.565954000000147,
+          9.121884000000136
         ],
-        "warmMedianMs": 1.69791599999985,
+        "warmMedianMs": 6.768522000000303,
         "deterministic": true
       }
     },
     {
       "compiler": {
         "sourceCount": 13,
-        "outputBytes": 1779223,
-        "outputDigest": "c29201437a9e570d73639353ce40ed8a765af5e91bfa1704657643f7d7d1f624",
-        "moduleLoadMs": 0.0714579999999998,
-        "coldCorpusMs": 90.97604099999998,
+        "outputBytes": 1779004,
+        "outputDigest": "4f5961ec4ea177bb9bbc2d91c0d3bbc9b7e89cf387315959e92f468c33106ac0",
+        "moduleLoadMs": 0.33786900000001197,
+        "coldCorpusMs": 339.734547,
         "warmSamplesMs": [
-          49.29179199999999,
-          45.337125000000015,
-          42.47649999999999,
-          43.11854099999999,
-          48.48820899999998,
-          43.12533300000001,
-          47.479625000000055
+          169.58520800000008,
+          151.85020400000008,
+          150.02708600000005,
+          154.84040400000004,
+          168.64500599999997,
+          138.6940380000001,
+          153.5402939999999
         ],
-        "warmMedianMs": 45.337125000000015,
+        "warmMedianMs": 153.5402939999999,
         "deterministic": true
       },
       "build": {
         "moduleCount": 4,
-        "cleanMs": 13.579000000000065,
+        "cleanMs": 49.772388999999976,
         "noOpSamplesMs": [
-          3.0945409999999356,
-          2.69012500000008,
-          2.645999999999958,
-          2.5335000000000036,
-          2.490957999999978,
-          2.4874170000000504,
-          2.601083000000017
+          12.126424000000043,
+          11.986204000000043,
+          11.956798000000163,
+          11.9388399999998,
+          13.20884100000012,
+          58.87028000000009,
+          26.07711399999971
         ],
-        "noOpMedianMs": 2.601083000000017,
+        "noOpMedianMs": 12.126424000000043,
         "incrementalSamplesMs": [
-          3.2792499999999336,
-          2.9452079999999796,
-          2.8800840000000107,
-          3.0212499999998954,
-          2.833167000000003,
-          2.9406659999999647,
-          2.8898750000000746
+          14.292973000000075,
+          12.54645900000014,
+          13.658121999999821,
+          12.476850000000013,
+          13.10996299999988,
+          12.17800699999998,
+          12.550217999999859
         ],
-        "incrementalMedianMs": 2.9406659999999647,
+        "incrementalMedianMs": 12.550217999999859,
         "exactDecisions": true
       },
       "worker": {
         "checksum": 455649481,
-        "compileMs": 8.272171020507812,
-        "startupMs": 20.15995979309082,
+        "compileMs": 28.730154037475586,
+        "startupMs": 55.51505088806152,
         "emacsSamplesMs": [
-          14.222860336303711,
-          13.995170593261719,
-          21.522998809814453,
-          14.114141464233398,
-          13.922929763793945,
-          21.0418701171875,
-          13.642072677612305
+          52.58011817932129,
+          52.89101600646973,
+          70.40095329284668,
+          49.180030822753906,
+          52.10590362548828,
+          66.18309020996094,
+          48.28500747680664
         ],
-        "emacsMedianMs": 14.114141464233398,
-        "coldEndToEndMs": 5.482912063598633,
-        "coldWorkerMs": 3.755291999999997,
-        "coldModuleLoadMs": 1.0667089999999995,
-        "coldExecutionMs": 2.2221670000000024,
+        "emacsMedianMs": 52.58011817932129,
+        "coldEndToEndMs": 14.851093292236328,
+        "coldWorkerMs": 9.551964999999996,
+        "coldModuleLoadMs": 4.011566999999999,
+        "coldExecutionMs": 3.9094070000000016,
         "warmEndToEndSamplesMs": [
-          1.8620491027832031,
-          1.8029212951660156,
-          1.8029212951660156,
-          1.1131763458251953,
-          1.1019706726074219,
-          1.0790824890136719,
-          1.0690689086914062
+          3.181934356689453,
+          2.929210662841797,
+          2.911090850830078,
+          3.187894821166992,
+          2.7441978454589844,
+          2.5298595428466797,
+          2.3660659790039062
         ],
-        "warmEndToEndMedianMs": 1.1131763458251953,
-        "warmWorkerMedianMs": 0.8541249999999998,
-        "warmExecutionMedianMs": 0.8292500000000018,
-        "warmTransportAndClientMedianMs": 0.2590513458251955,
-        "warmSerializationMedianMs": 0.001583000000000112,
-        "warmExecutionSpeedup": 17.02036956796306,
-        "warmEndToEndSpeedup": 12.679160419790104,
+        "warmEndToEndMedianMs": 2.911090850830078,
+        "warmWorkerMedianMs": 2.088793999999993,
+        "warmExecutionMedianMs": 1.9392700000000005,
+        "warmTransportAndClientMedianMs": 0.8222968508300852,
+        "warmSerializationMedianMs": 0.00759100000000501,
+        "warmExecutionSpeedup": 27.113356149128936,
+        "warmEndToEndSpeedup": 18.061998361998363,
         "equivalentToEmacs": true
       },
       "workload": {
@@ -261,98 +261,98 @@
         "keyCount": 1000,
         "countPerKey": 100,
         "resultHash": 1700863892,
-        "coldMs": 5.563541999999984,
+        "coldMs": 18.34132899999986,
         "warmSamplesMs": [
-          1.7976670000000468,
-          1.79099999999994,
-          2.3654579999999896,
-          1.578542000000084,
-          1.5652499999999918,
-          1.6036659999999756,
-          1.5392919999999322
+          5.380709999999908,
+          6.395305999999891,
+          5.450169000000187,
+          6.171865000000253,
+          4.9404630000003635,
+          4.853857999999946,
+          6.254904999999781
         ],
-        "warmMedianMs": 1.6036659999999756,
+        "warmMedianMs": 5.450169000000187,
         "deterministic": true
       }
     },
     {
       "compiler": {
         "sourceCount": 13,
-        "outputBytes": 1779223,
-        "outputDigest": "c29201437a9e570d73639353ce40ed8a765af5e91bfa1704657643f7d7d1f624",
-        "moduleLoadMs": 0.0662500000000037,
-        "coldCorpusMs": 90.36945800000001,
+        "outputBytes": 1779004,
+        "outputDigest": "4f5961ec4ea177bb9bbc2d91c0d3bbc9b7e89cf387315959e92f468c33106ac0",
+        "moduleLoadMs": 0.21200300000000993,
+        "coldCorpusMs": 313.24251599999997,
         "warmSamplesMs": [
-          50.214875000000006,
-          44.663584000000014,
-          41.70500000000004,
-          45.069624999999974,
-          47.032917,
-          43.477667,
-          47.32945799999999
+          166.35588299999995,
+          163.33108600000003,
+          146.77248200000008,
+          160.23422200000005,
+          162.182767,
+          164.37668500000018,
+          150.43068399999993
         ],
-        "warmMedianMs": 45.069624999999974,
+        "warmMedianMs": 162.182767,
         "deterministic": true
       },
       "build": {
         "moduleCount": 4,
-        "cleanMs": 14.750833000000057,
+        "cleanMs": 41.64729200000011,
         "noOpSamplesMs": [
-          2.9471660000000384,
-          2.6758330000000115,
-          2.6125410000000784,
-          2.4661669999999276,
-          2.40199999999993,
-          2.448415999999952,
-          2.397000000000048
+          12.043710999999803,
+          11.163571999999931,
+          11.188425000000052,
+          11.966625000000022,
+          11.72184500000003,
+          13.0103509999999,
+          10.715263999999934
         ],
-        "noOpMedianMs": 2.4661669999999276,
+        "noOpMedianMs": 11.72184500000003,
         "incrementalSamplesMs": [
-          4.82000000000005,
-          3.138417000000004,
-          3.059167000000002,
-          2.945165999999972,
-          2.780124999999998,
-          2.7309169999999767,
-          2.7525419999999485
+          12.726533999999901,
+          11.728655999999773,
+          11.478575999999975,
+          11.569666000000325,
+          12.426028000000315,
+          11.971766000000116,
+          12.103371000000152
         ],
-        "incrementalMedianMs": 2.945165999999972,
+        "incrementalMedianMs": 11.971766000000116,
         "exactDecisions": true
       },
       "worker": {
         "checksum": 455649481,
-        "compileMs": 8.764982223510742,
-        "startupMs": 19.72794532775879,
+        "compileMs": 24.78313446044922,
+        "startupMs": 65.85383415222168,
         "emacsSamplesMs": [
-          14.503955841064453,
-          14.52779769897461,
-          21.324872970581055,
-          14.228105545043945,
-          14.26386833190918,
-          22.09019660949707,
-          14.587879180908203
+          48.516035079956055,
+          51.115989685058594,
+          67.64602661132812,
+          48.56300354003906,
+          48.70009422302246,
+          72.99184799194336,
+          50.21214485168457
         ],
-        "emacsMedianMs": 14.52779769897461,
-        "coldEndToEndMs": 5.5561065673828125,
-        "coldWorkerMs": 3.801375,
-        "coldModuleLoadMs": 1.093833,
-        "coldExecutionMs": 2.2163329999999988,
+        "emacsMedianMs": 50.21214485168457,
+        "coldEndToEndMs": 19.491195678710938,
+        "coldWorkerMs": 13.204773000000003,
+        "coldModuleLoadMs": 5.669063000000001,
+        "coldExecutionMs": 5.599540000000005,
         "warmEndToEndSamplesMs": [
-          2.0761489868164062,
-          1.8310546875,
-          1.7771720886230469,
-          1.1229515075683594,
-          1.0988712310791016,
-          1.071929931640625,
-          1.0840892791748047
+          3.7391185760498047,
+          3.1881332397460938,
+          2.9489994049072266,
+          2.949953079223633,
+          2.331972122192383,
+          2.28118896484375,
+          2.223968505859375
         ],
-        "warmEndToEndMedianMs": 1.1229515075683594,
-        "warmWorkerMedianMs": 0.8638339999999971,
-        "warmExecutionMedianMs": 0.8283329999999971,
-        "warmTransportAndClientMedianMs": 0.25911750756836227,
-        "warmSerializationMedianMs": 0.0013329999999989184,
-        "warmExecutionSpeedup": 17.538595829183024,
-        "warmEndToEndSpeedup": 12.937154989384288,
+        "warmEndToEndMedianMs": 2.9489994049072266,
+        "warmWorkerMedianMs": 2.0790039999999976,
+        "warmExecutionMedianMs": 1.9680130000000133,
+        "warmTransportAndClientMedianMs": 0.8699954049072289,
+        "warmSerializationMedianMs": 0.005200000000002092,
+        "warmExecutionSpeedup": 25.51413270729626,
+        "warmEndToEndSpeedup": 17.026841296790362,
         "equivalentToEmacs": true
       },
       "workload": {
@@ -361,17 +361,17 @@
         "keyCount": 1000,
         "countPerKey": 100,
         "resultHash": 1700863892,
-        "coldMs": 5.73758399999997,
+        "coldMs": 18.034170999999787,
         "warmSamplesMs": [
-          1.772291999999993,
-          1.724042000000054,
-          2.3293330000001333,
-          1.6947920000000067,
-          1.6663750000000164,
-          1.66924999999992,
-          1.657666000000063
+          5.107209999999668,
+          5.718119999999999,
+          8.465724000000137,
+          5.197855999999774,
+          4.87356600000021,
+          5.820197999999891,
+          4.6356409999998505
         ],
-        "warmMedianMs": 1.6947920000000067,
+        "warmMedianMs": 5.197855999999774,
         "deterministic": true
       }
     }
@@ -379,134 +379,134 @@
   "summary": {
     "compiler.moduleLoad": {
       "samplesMs": [
-        0.08100000000000307,
-        0.0714579999999998,
-        0.0662500000000037
+        0.22771099999999933,
+        0.33786900000001197,
+        0.21200300000000993
       ],
-      "medianMs": 0.0714579999999998,
-      "minimumMs": 0.0662500000000037,
-      "maximumMs": 0.08100000000000307,
-      "spreadRatio": 1.2226415094339405,
+      "medianMs": 0.22771099999999933,
+      "minimumMs": 0.21200300000000993,
+      "maximumMs": 0.33786900000001197,
+      "spreadRatio": 1.593699145766787,
       "passed": true
     },
     "compiler.coldCorpus": {
       "samplesMs": [
-        93.64879200000001,
-        90.97604099999998,
-        90.36945800000001
+        350.935192,
+        339.734547,
+        313.24251599999997
       ],
-      "medianMs": 90.97604099999998,
-      "minimumMs": 90.36945800000001,
-      "maximumMs": 93.64879200000001,
-      "spreadRatio": 1.0362880786559547,
+      "medianMs": 339.734547,
+      "minimumMs": 313.24251599999997,
+      "maximumMs": 350.935192,
+      "spreadRatio": 1.1203306514113174,
       "passed": true
     },
     "compiler.warmCorpus": {
       "samplesMs": [
-        46.59333299999997,
-        45.337125000000015,
-        45.069624999999974
+        165.130717,
+        153.5402939999999,
+        162.182767
       ],
-      "medianMs": 45.337125000000015,
-      "minimumMs": 45.069624999999974,
-      "maximumMs": 46.59333299999997,
-      "spreadRatio": 1.0338078694908155,
+      "medianMs": 162.182767,
+      "minimumMs": 153.5402939999999,
+      "maximumMs": 165.130717,
+      "spreadRatio": 1.0754878260165381,
       "passed": true
     },
     "build.clean": {
       "samplesMs": [
-        15.339417000000026,
-        13.579000000000065,
-        14.750833000000057
+        45.04476399999976,
+        49.772388999999976,
+        41.64729200000011
       ],
-      "medianMs": 14.750833000000057,
-      "minimumMs": 13.579000000000065,
-      "maximumMs": 15.339417000000026,
-      "spreadRatio": 1.1296426099123613,
+      "medianMs": 45.04476399999976,
+      "minimumMs": 41.64729200000011,
+      "maximumMs": 49.772388999999976,
+      "spreadRatio": 1.1950930447050399,
       "passed": true
     },
     "build.noOp": {
       "samplesMs": [
-        2.703916999999933,
-        2.601083000000017,
-        2.4661669999999276
+        11.600996000000123,
+        12.126424000000043,
+        11.72184500000003
       ],
-      "medianMs": 2.601083000000017,
-      "minimumMs": 2.4661669999999276,
-      "maximumMs": 2.703916999999933,
-      "spreadRatio": 1.0964046635933464,
+      "medianMs": 11.72184500000003,
+      "minimumMs": 11.600996000000123,
+      "maximumMs": 12.126424000000043,
+      "spreadRatio": 1.04529162840845,
       "passed": true
     },
     "build.incremental": {
       "samplesMs": [
-        2.975584000000026,
-        2.9406659999999647,
-        2.945165999999972
+        12.434838000000127,
+        12.550217999999859,
+        11.971766000000116
       ],
-      "medianMs": 2.945165999999972,
-      "minimumMs": 2.9406659999999647,
-      "maximumMs": 2.975584000000026,
-      "spreadRatio": 1.011874180882855,
+      "medianMs": 12.434838000000127,
+      "minimumMs": 11.971766000000116,
+      "maximumMs": 12.550217999999859,
+      "spreadRatio": 1.0483180175756641,
       "passed": true
     },
     "worker.startup": {
       "samplesMs": [
-        19.51313018798828,
-        20.15995979309082,
-        19.72794532775879
+        69.77200508117676,
+        55.51505088806152,
+        65.85383415222168
       ],
-      "medianMs": 19.72794532775879,
-      "minimumMs": 19.51313018798828,
-      "maximumMs": 20.15995979309082,
-      "spreadRatio": 1.033148428718049,
+      "medianMs": 65.85383415222168,
+      "minimumMs": 55.51505088806152,
+      "maximumMs": 69.77200508117676,
+      "spreadRatio": 1.2568124133014382,
       "passed": true
     },
     "worker.coldEndToEnd": {
       "samplesMs": [
-        6.000995635986328,
-        5.482912063598633,
-        5.5561065673828125
+        19.603967666625977,
+        14.851093292236328,
+        19.491195678710938
       ],
-      "medianMs": 5.5561065673828125,
-      "minimumMs": 5.482912063598633,
-      "maximumMs": 6.000995635986328,
-      "spreadRatio": 1.0944905857285734,
+      "medianMs": 19.491195678710938,
+      "minimumMs": 14.851093292236328,
+      "maximumMs": 19.603967666625977,
+      "spreadRatio": 1.3200353186707336,
       "passed": true
     },
     "worker.warmEndToEnd": {
       "samplesMs": [
-        1.127004623413086,
-        1.1131763458251953,
-        1.1229515075683594
+        2.8209686279296875,
+        2.911090850830078,
+        2.9489994049072266
       ],
-      "medianMs": 1.1229515075683594,
-      "minimumMs": 1.1131763458251953,
-      "maximumMs": 1.127004623413086,
-      "spreadRatio": 1.0124223602484472,
+      "medianMs": 2.911090850830078,
+      "minimumMs": 2.8209686279296875,
+      "maximumMs": 2.9489994049072266,
+      "spreadRatio": 1.0453853955375254,
       "passed": true
     },
     "workload.cold": {
       "samplesMs": [
-        5.679875000000152,
-        5.563541999999984,
-        5.73758399999997
+        18.282610999999633,
+        18.34132899999986,
+        18.034170999999787
       ],
-      "medianMs": 5.679875000000152,
-      "minimumMs": 5.563541999999984,
-      "maximumMs": 5.73758399999997,
-      "spreadRatio": 1.0312825894007787,
+      "medianMs": 18.282610999999633,
+      "minimumMs": 18.034170999999787,
+      "maximumMs": 18.34132899999986,
+      "spreadRatio": 1.0170319999738318,
       "passed": true
     },
     "workload.warm": {
       "samplesMs": [
-        1.69791599999985,
-        1.6036659999999756,
-        1.6947920000000067
+        6.768522000000303,
+        5.450169000000187,
+        5.197855999999774
       ],
-      "medianMs": 1.6947920000000067,
-      "minimumMs": 1.6036659999999756,
-      "maximumMs": 1.69791599999985,
-      "spreadRatio": 1.0587715895952623,
+      "medianMs": 5.450169000000187,
+      "minimumMs": 5.197855999999774,
+      "maximumMs": 6.768522000000303,
+      "spreadRatio": 1.302175743229631,
       "passed": true
     }
   },
@@ -519,7 +519,7 @@
   },
   "source": {
     "algorithm": "sha256",
-    "digest": "4139687b28b2c8a9c8753e88afc3a3829488c825608322e246a5793266e063a1",
+    "digest": "f96cf6b9d057ef9470c3dfbb4cf4577c46340725053738326594a64a7931ee05",
     "files": [
       {
         "file": "bin/eliscript",
@@ -543,7 +543,7 @@
       },
       {
         "file": "bootstrap/compiler/emitter.eli",
-        "sha256": "077c21c2c9c53a53aae4cbe337e5b8388eb7e57daa6025e8d8c4cbf8d1df84ec"
+        "sha256": "a69b5483ebf1355f2511c3ac22d9e0b653b948fcf02516adeea1be3d34ff9e05"
       },
       {
         "file": "bootstrap/compiler/expander.eli",
@@ -555,7 +555,7 @@
       },
       {
         "file": "bootstrap/compiler/ir.eli",
-        "sha256": "ae71c2749af2036e2059134b966e232f5f7f86553a7f51687a7c960f78d83743"
+        "sha256": "03039add274d6142cedf1fd1d069c963a246a25f7520c90e907ab0496a5636e0"
       },
       {
         "file": "bootstrap/compiler/lower.eli",
@@ -607,7 +607,7 @@
       },
       {
         "file": "bootstrap/host/compiler-session.eli",
-        "sha256": "d406fea2d8a787fe6ca838c632a871f9a3d1882fc64bb79564f8ba9d47f2c853"
+        "sha256": "4229f52c40c1754b6398af4b8617058fa48ae4ea6d9b1e4878d126b2233e5a54"
       },
       {
         "file": "bootstrap/host/compiler-tools.eli",
@@ -935,11 +935,11 @@
       },
       {
         "file": "runtime/core/map.eli",
-        "sha256": "2c9eba3a7cd2c374a2245cb37b3e801c782f346570572dc9a91eada88b84f102"
+        "sha256": "29f3f7bc26cd6bd1b4c12e90c31ce32b62c3545625ab99f44c7f1a8c3585cbbf"
       },
       {
         "file": "runtime/core/map.mjs",
-        "sha256": "f2bfb9f09e1c1a02337350f5081ffab2f64fe2680514c1616c666c2ac566160b"
+        "sha256": "acd52332b96555bb7735bfd57c9fc3438cf95a1c95e2e9bd0a36646ddee65a5f"
       },
       {
         "file": "runtime/core/metadata-internals.eli",
@@ -1343,11 +1343,11 @@
       },
       {
         "file": "tools/performance/core-benchmark.eli",
-        "sha256": "67af5fa19ed83982167c3c6e38afc3ad83a8c28d9593a8005df8ba18604ec7d9"
+        "sha256": "fbe6cf2bf712164a085beb538eca1dd919e3fcc9f25d571ed042654d6e8ce536"
       },
       {
         "file": "tools/performance/core-benchmark.mjs",
-        "sha256": "7b2e6bce3e9cf2c0afc7fe304187809a0646021390fa5441ab1d14bfa6e37d73"
+        "sha256": "0d28a581a184fc81ab691867a5295d547702dc97461a9236b055ec56002b33c4"
       },
       {
         "file": "tools/project/project.eli",
@@ -1367,18 +1367,18 @@
       },
       {
         "file": "tools/worker/eliscript-value-stream.el",
-        "sha256": "3df0864b1189a3ddf5dc46982796a14249d6164771578eccd733d2ff6af1948d"
+        "sha256": "df5371d89cb678ffc2a5d7c4a9bda1982aab91f78b1ec9414b9d3bae35b54afa"
       },
       {
         "file": "tools/worker/eliscript-worker.el",
-        "sha256": "5802675370853260f449bbaf507fdcb2a4f24b8c148187d98c1d8e3b59497fd5"
+        "sha256": "f9e3f3450ab8b780f415c8281748a8db5dbe9138bde5bb3909f30315ff0605fc"
       }
     ],
     "preparedCompiler": {
       "format": "eliscript-prepared-stage3",
       "fixedPointFileCount": 355,
-      "sourceSha256": "4e5765ad3df0ca477b1f2d4a4b33592c71cceae686d194d3e29060141a2ef339",
-      "productSha256": "243635f9fc9dd7e03b1579d52f229aae3c96635889c4c3cc4defdbd137ee6dc5"
+      "sourceSha256": "b570f93d972b0763a2a0f729a171923fbe9612ef8d74b433f4dcccadacccf5d3",
+      "productSha256": "ed31eb99a7880c74b639ea33129355798ebcaeaf2c9901dda3e2c18b1211241f"
     }
   }
 }

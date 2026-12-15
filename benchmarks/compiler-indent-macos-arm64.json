@@ -1,6 +1,6 @@
 {
   "format": "eliscript-compiler-indent-benchmark",
-  "generatedAt": "2026-12-07T03:25:39.148Z",
+  "generatedAt": "2026-12-15T05:25:29.425Z",
   "sourceDigest": {
     "algorithm": "sha256",
     "files": [
@@ -42,12 +42,12 @@
       "tools/compiler/controlled-baseline.eli",
       "tools/compiler/controlled-baseline.mjs"
     ],
-    "value": "06b66b6fd3af894bd65bebad05ced40b759546ee79a01de0ae7904e37a9b1177",
+    "value": "21047ada2402352dcf3cd36c86647380e5625251ea53eef3f9b93cce951954cb",
     "preparedCompiler": {
       "format": "eliscript-prepared-stage3",
       "fixedPointFileCount": 355,
-      "sourceSha256": "4e5765ad3df0ca477b1f2d4a4b33592c71cceae686d194d3e29060141a2ef339",
-      "productSha256": "243635f9fc9dd7e03b1579d52f229aae3c96635889c4c3cc4defdbd137ee6dc5"
+      "sourceSha256": "b570f93d972b0763a2a0f729a171923fbe9612ef8d74b433f4dcccadacccf5d3",
+      "productSha256": "ed31eb99a7880c74b639ea33129355798ebcaeaf2c9901dda3e2c18b1211241f"
     }
   },
   "host": {
@@ -55,8 +55,8 @@
     "runtimeVersion": "1.4.5",
     "engine": "JavaScriptCore",
     "platform": "darwin",
-    "architecture": "arm64",
-    "operatingSystem": "Darwin 27.2.0"
+    "architecture": "x64",
+    "operatingSystem": "Darwin 25.6.0"
   },
   "corpus": {
     "files": [
@@ -74,12 +74,12 @@
       "bootstrap/compiler/project.eli",
       "bootstrap/compiler/compiler.eli"
     ],
-    "sourceBytes": 634580,
+    "sourceBytes": 634642,
     "programs": 13,
     "fragments": 47,
     "boundaryFragments": 10,
-    "generatedBytes": 839591,
-    "marks": 50853
+    "generatedBytes": 839387,
+    "marks": 50840
   },
   "parameters": {
     "warmupIterations": 5,
@@ -89,38 +89,38 @@
   "validation": {
     "equivalent": true,
     "fragments": 57,
-    "checksum": 1390536350
+    "checksum": 1390324256
   },
   "measurements": {
     "optimized": {
       "samplesMs": [
-        7.821916000000016,
-        9.672458000000006,
-        7.3927079999999705,
-        8.235291999999959,
-        6.9376250000000255,
-        7.8123749999999745,
-        7.25750000000005,
-        7.328040999999985,
-        6.201666000000046
+        137.73581799999965,
+        112.17035000000033,
+        72.5106769999993,
+        63.20743299999958,
+        86.04258900000059,
+        73.14340600000105,
+        95.55719399999907,
+        67.255145000001,
+        63.136608000000706
       ],
-      "medianMs": 7.3927079999999705
+      "medianMs": 73.14340600000105
     },
     "reference": {
       "samplesMs": [
-        80.87125,
-        80.96520800000002,
-        81.347125,
-        76.402333,
-        77.71850000000006,
-        74.80104199999994,
-        77.75329099999999,
-        77.044666,
-        78.85533300000009
+        1342.074701,
+        899.5205189999997,
+        670.8504670000002,
+        1014.8582429999997,
+        980.0287310000003,
+        906.226615999999,
+        658.6919730000009,
+        706.2384160000001,
+        544.8193170000013
       ],
-      "medianMs": 77.75329099999999
+      "medianMs": 899.5205189999997
     },
-    "speedup": 10.5175655524336
+    "speedup": 12.298039812365133
   },
   "decision": {
     "minimumSpeedup": 10,

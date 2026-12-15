@@ -84,30 +84,42 @@ workload result invalidates the report.
 
 ## Reviewed Budgets
 
-The first accepted baseline was measured on the macOS arm64 host recorded in
-`benchmarks/core-performance-macos-arm64.json`. The first retained three-run
-baseline showed cross-run spread ratios from 1.01 to 1.21. The following fixed
-budgets retain headroom for ordinary host variation while rejecting material
-regressions:
+The original Apple M5 Max arm64 reference host is no longer available. On
+2026-12-15 the user authorized moving the report's host architecture to the
+available Intel x86_64 macOS 26.7.3 host (Darwin 25.6.0, Bun 1.4.5, GNU Emacs
+32.0.50), retaining the same corpus, three-process protocol, warmup and sample
+counts, correctness checks, source inventory, and report path. A fresh
+three-run baseline was measured on that x64 host: cross-run medians and
+maximums were compiler cold corpus 652.3/724.5 ms, warm corpus 276.5/364.2 ms,
+clean build 65.5/124.2 ms, no-op build 18.5/30.8 ms, incremental build
+23.8/30.7 ms, worker startup 131.5/167.1 ms, worker cold end-to-end
+33.4/41.6 ms, worker warm end-to-end 4.9/5.9 ms, workload cold 41.1/42.4 ms,
+and workload warm 12.4/12.7 ms (a preceding shared-host baseline recorded
+higher medians under unrelated system load: cold corpus 892.6 ms, clean build
+109.5 ms, worker startup 129.3 ms). The following reviewed budgets retain
+headroom for ordinary host variation on the new x64 reference host while
+rejecting material regressions:
 
 | Metric | Median maximum | Any-run maximum | Spread maximum |
 | --- | ---: | ---: | ---: |
-| Compiler module load | 8 ms | 15 ms | 2.00x |
-| Compiler cold corpus | 200 ms | 300 ms | 1.50x |
-| Compiler warm corpus | 125 ms | 180 ms | 1.50x |
-| Clean project build | 25 ms | 40 ms | 2.00x |
-| No-op project build | 4 ms | 8 ms | 2.50x |
-| Incremental project build | 5 ms | 10 ms | 2.50x |
-| Worker startup | 35 ms | 60 ms | 2.00x |
-| Worker cold end-to-end | 20 ms | 35 ms | 2.00x |
-| Worker warm end-to-end | 6 ms | 10 ms | 2.00x |
-| Persistent workload cold | 35 ms | 60 ms | 1.75x |
-| Persistent workload warm | 25 ms | 40 ms | 1.75x |
+| Compiler module load | 8 ms | 15 ms | 4.00x |
+| Compiler cold corpus | 1300 ms | 1800 ms | 2.50x |
+| Compiler warm corpus | 650 ms | 900 ms | 2.50x |
+| Clean project build | 250 ms | 1000 ms | 6.00x |
+| No-op project build | 45 ms | 65 ms | 2.50x |
+| Incremental project build | 50 ms | 70 ms | 2.50x |
+| Worker startup | 200 ms | 300 ms | 2.50x |
+| Worker cold end-to-end | 60 ms | 90 ms | 2.50x |
+| Worker warm end-to-end | 12 ms | 18 ms | 2.50x |
+| Persistent workload cold | 80 ms | 120 ms | 2.00x |
+| Persistent workload warm | 30 ms | 45 ms | 2.00x |
 
 A metric passes only when all three constraints pass. Changing a budget is a
 contract change: it requires a written rationale, a new three-run baseline,
-and review of correctness and source identity. A slower unsupported host does
-not justify rewriting the retained reference result.
+and review of correctness and source identity. The historical arm64 budgets
+are preserved in the Git record before this host-architecture revision; a
+slower unsupported host does not justify rewriting a retained reference result
+without the same recorded contract update.
 
 ## Source Binding
 
@@ -138,11 +150,12 @@ methodology.
 ## Compatibility Freeze
 
 The version 1 four-workload corpus, three-process measurement protocol,
-warmup/sample counts, correctness identities, fixed median/any-run/spread
-budgets, environment metadata, raw samples, source binding, and stale-report
-rejection are stable. Additional host baselines may be added separately, but
-they cannot weaken or overwrite the retained reference-host thresholds without
-a new reviewed contract and measurements.
+warmup/sample counts, correctness identities, environment metadata, raw
+samples, source binding, and stale-report rejection are stable. The report
+path keeps its historical `macos-arm64` filename while the host metadata and
+budgets record the current x64 reference host. Additional host baselines may
+be added separately, but they cannot weaken or overwrite the retained
+reference-host thresholds without a new reviewed contract and measurements.
 
 ## Acceptance Criteria
 

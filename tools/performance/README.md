@@ -15,4 +15,6 @@ bun run benchmark:core -- \
 
 Regression budgets are fixed in the runner. Do not raise them automatically
 from a slow sample. A budget change requires a written rationale and a new
-reviewed three-run baseline on the declared reference host.
+reviewed three-run baseline on the declared reference host. The current
+reference host is macOS x86_64 (see specification 0131); the report path
+retains its historical `macos-arm64` filename.
