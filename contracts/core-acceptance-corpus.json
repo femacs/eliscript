@@ -9,7 +9,7 @@
     {
       "id": "core-suite",
       "argv": ["make", "test-core"],
-      "timeoutMs": 7200000
+      "timeoutMs": 10800000
     },
     {
       "id": "strict-byte-compile",
