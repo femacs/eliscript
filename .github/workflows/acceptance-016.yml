@@ -72,6 +72,8 @@ jobs:
           test "$(emacs --version | head -n 1)" = "GNU Emacs 32.0.50"
           test "$(bun --version)" = "1.4.5"
           test "$(node --version)" = "v24.22.3"
+      - name: Install locked dependencies
+        run: bun install --frozen-lockfile
       - name: Bootstrap maintained tools
         run: make bootstrap-backends
       - name: Run the core acceptance corpus
