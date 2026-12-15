@@ -2,8 +2,7 @@
 name: Acceptance 0.1.6
 
 on:
-  push:
-    branches: [codex/eliscript-016-release]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -19,7 +18,6 @@ jobs:
     timeout-minutes: 240
     env:
       EMACS: emacs
-      ELISCRIPT_TEST_PARALLEL: "0"
     steps:
       - name: Check out repository
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
@@ -74,6 +72,8 @@ jobs:
           test "$(node --version)" = "v24.22.3"
       - name: Install locked dependencies
         run: bun install --frozen-lockfile
+      - name: Install Chromium
+        run: bun node_modules/playwright-core/cli.js install --with-deps chromium
       - name: Bootstrap maintained tools
         run: make bootstrap-backends
       - name: Run the core acceptance corpus
