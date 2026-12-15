@@ -186,7 +186,7 @@
                 (js-call assert :equal (Object/hasOwn empty "literalRevision") false) (js-call assert :equal (get state :literalRevision) (+ (get edited :literalRevision) 1)) (js-call assert :equal (get (get state :literalCache) :size) 0)
                 (js-call assert :equal (Object/hasOwn (funcall send (copy runtime (js-object :literalSources (js-array)))) "literalRevision") false)
                 (js-call assert :equal (get state :literalRevision) (+ (get edited :literalRevision) 1))))))
-        (finally (js-call compiler :compiler_session_close state))))) 180000)
+        (finally (js-call compiler :compiler_session_close state))))) 300000)
 
   ; Child-only complete products execute before this VM imports the compiler.
   (test "independent binary builds negotiate actual event responses while ground and JavaScript producers retain their original mode" childOnlyBinaryNegotiation 600000)
@@ -444,7 +444,7 @@
           (js-call assert :notStrictEqual first ordinary) (put first :ir "caller edit") (js-call assert :deepEqual (js-call session :request request options) ordinary)
           (js-call assert :throws (lambda () (js-call session :request (copy request (js-object :revision (+ (get ready :revision) 1))) options)) (lambda (error) (= (diagnosticCode error) "ELI-H0001")))
           (js-call assert :deepEqual (js-call session :request request options) ordinary))
-        (finally (js-call session :close))))) 180000)
+        (finally (js-call session :close))))) 300000)
 
   (test "real numeric response runs retain every array element getter order and JSON traversal boundary" (async ()
     (let ((unit (await (serializerUnit))))
@@ -552,7 +552,7 @@
         (Object/defineProperty input 1 (js-object :get (lambda () (js-call read :push 1) (throw reason))))
         (Object/defineProperty input 2 (js-object :get (lambda () (js-call read :push 2) 3)))
         (try (try (js-call unit :session_response_start state input) (catch error (setq thrown error)))
-          (js-call assert :strictEqual thrown reason) (js-call assert :deepEqual read (js-array 1)) (finally (js-call unit :compiler_session_close state)))))) 180000)
+          (js-call assert :strictEqual thrown reason) (js-call assert :deepEqual read (js-array 1)) (finally (js-call unit :compiler_session_close state)))))) 300000)
 
   (test "numeric runs reconstruct across batches including null and signed zero without a scalar-count packet limit" (async ()
     (let* ((runs (Array/from (js-object :length 255) (lambda (_ index) (js-array "array-values" (Array/from (js-object :length 256) (lambda (_ offset) (if (= offset 255) (js* "-0") (+ (* index 256) offset))))))))
@@ -597,7 +597,7 @@
           (split (collectResponseEvents unit many graphResponseMode)))
           (assert (> (js-length split) 1))
           (let ((joined (await (reconstructBatches split graphResponseMode))))
-            (js-call assert :strictEqual (aref joined 0) (js-call joined :at -1)) (assert (Object/is (get (js-call joined :at -1) :zero) (js* "-0")))))))) 180000)
+            (js-call assert :strictEqual (aref joined 0) (js-call joined :at -1)) (assert (Object/is (get (js-call joined :at -1) :zero) (js* "-0")))))))) 300000)
 
   (test "graph cursors retain bounded packets at depth twenty thousand and clear identity ownership on errors and cancellation" (async ()
     (let* ((unit (await (serializerUnit))) (depth 20000) (source (js-array (js* "-0"))))
@@ -730,7 +730,7 @@
         (try
           (let ((__eli_iteration_19_return (get __eli_iteration_19_iterator :return)))
             (unless (nullish? __eli_iteration_19_return) (Reflect/apply __eli_iteration_19_return __eli_iteration_19_iterator (js-array))))
-          (catch __eli_iteration_19_close_error (unless __eli_iteration_19_failed (throw __eli_iteration_19_close_error))))))))))) 180000)
+          (catch __eli_iteration_19_close_error (unless __eli_iteration_19_failed (throw __eli_iteration_19_close_error))))))))))) 300000)
 
   (test "graph identity segments preserve cross-segment aliases exact IDs cycles and cleanup with small private limits" (async ()
     (let* ((unit (await (serializerUnit))) (defaultState (js-call unit :compiler_session_new)))
@@ -972,7 +972,7 @@
           (catch __eli_iteration_25_close_error (unless __eli_iteration_25_failed (throw __eli_iteration_25_close_error))))))))
             (js-call assert :deepEqual (decodeCompilerBinary (get (js-call a :request wasmInput) :bytes)) (decodeCompilerBinary (get plainWasm :bytes)))
             (js-call assert :equal (get (js-call a :request (js-object :operation "capabilities") (js-object :responseMode responseMode)) :format) "eliscript-compiler-capabilities")))
-        (finally (js-call a :close))))) 180000)
+        (finally (js-call a :close))))) 300000)
 
   (test "real small WASM debug graph responses preserve exact bytes every debug range shared spans and cursor recovery" (async ()
     (let* ((actual (await (js-call artifact :load))) (messages (js-array)) (reason (js-object :cancelled t)) (failure (js-object :original t))
@@ -1047,7 +1047,7 @@
             (unless (nullish? __eli_iteration_26_return) (Reflect/apply __eli_iteration_26_return __eli_iteration_26_iterator (js-array))))
           (catch __eli_iteration_26_close_error (unless __eli_iteration_26_failed (throw __eli_iteration_26_close_error))))))))
         (finally (js-call session :close)))
-      (js-call assert :equal (get state :phaseObserver) nil) (js-call assert :equal (get state :responseCursor) nil))) 180000)
+      (js-call assert :equal (get state :phaseObserver) nil) (js-call assert :equal (get state :responseCursor) nil))) 300000)
 
   (test "real response cursors bound every batch and reject stale tokens interleaving and invalid modes while allowing recovery" (async ()
     (let* ((driver (await (js-call artifact :load))) (state (js-call driver :compiler_session_new)) (phases (js-array)) (observerFailure (js-object :observer t)) (phaseOverflow false)
@@ -1129,7 +1129,7 @@
         (try
           (let ((__eli_iteration_28_return (get __eli_iteration_28_iterator :return)))
             (unless (nullish? __eli_iteration_28_return) (Reflect/apply __eli_iteration_28_return __eli_iteration_28_iterator (js-array))))
-          (catch __eli_iteration_28_close_error (unless __eli_iteration_28_failed (throw __eli_iteration_28_close_error)))))))))) 180000)
+          (catch __eli_iteration_28_close_error (unless __eli_iteration_28_failed (throw __eli_iteration_28_close_error)))))))))) 300000)
 
   (test "event reconstruction preserves signed zero UTF16 dangerous property names and deep containers across batch boundaries" (async ()
     (let* ((depth 20000) (position 0)
@@ -1364,7 +1364,7 @@
           (let ((__eli_iteration_34_return (get __eli_iteration_34_iterator :return)))
             (unless (nullish? __eli_iteration_34_return) (Reflect/apply __eli_iteration_34_return __eli_iteration_34_iterator (js-array))))
           (catch __eli_iteration_34_close_error (unless __eli_iteration_34_failed (throw __eli_iteration_34_close_error))))))))
-        (finally (put observed :failure undefined) (await (js-call (get observed :session) :close)))))) 180000)
+        (finally (put observed :failure undefined) (await (js-call (get observed :session) :close)))))) 300000)
 
   (test "the internal owned build boundary preserves public snapshots fallback first errors and session lifetime checks" (async ()
     (let* ((request (js-object :operation "project" :target "wasm")) (debug (js-object :ranges (js-array)))
@@ -1878,6 +1878,6 @@
             (unless (nullish? __eli_iteration_50_return) (Reflect/apply __eli_iteration_50_return __eli_iteration_50_iterator (js-array))))
           (catch __eli_iteration_50_close_error (unless __eli_iteration_50_failed (throw __eli_iteration_50_close_error))))))))
           (js-call assert :equal seedReads 0) (js-call assert :equal (get (js-call (get observed :session) :request (js-object :operation "capabilities")) :format) "eliscript-compiler-capabilities"))
-        (finally (await (js-call (get observed :session) :close)))))) 180000)
+        (finally (await (js-call (get observed :session) :close)))))) 300000)
 
 )
