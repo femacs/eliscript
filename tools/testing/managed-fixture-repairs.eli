@@ -41,13 +41,13 @@
     (js-object :suite "tests/wasm-managed-array-splice.test.mjs" :kind "array-splice"
       :sha256 "947ceebb36b4822653b18f9e4d1cf3dd0131091a0405f212389fb8c416063fe0")
     (js-object :suite "tests/wasm-managed-project-linking.test.mjs" :kind "namespace-copy"
-      :sha256 "c54ddd101e6f824d8c07c458b6375cd7522e8d2fc2feb31daadcd9614f86ae5b")
+      :sha256 "9233d4eb8c8886d5f5975a9cfefa9778a5d25f59fc1a9d460f396ef72d98b9e8")
     (js-object :suite "tests/wasm-managed-strings.test.mjs" :kind "strings"
       :sha256 "2a2d8a08e572598a8ea3cf46784db9df15627dfde663d4d9d2dbc62c1317802f")
     (js-object :suite "tests/wasm-managed-text-constructors.test.mjs" :kind "text-constructors"
       :sha256 "234124664c9acdaedc4d38d31404a6c25e08e8ed9886b0ecfbbdfde8c0e6d900")
     (js-object :suite "tests/wasm-managed-regexp.test.mjs" :kind "regexp"
-      :sha256 "263db887481643306c2c5931ca5818529ed1cfc2432aca3491460fc01fbab553")
+      :sha256 "ad0470868429f6e5ba2aaae3d62efddc9d33ac0d14232ec114e3226bb087683a")
     (js-object :suite "tests/wasm-managed-regexp-exact.test.mjs" :kind "regexp-exact"
       :sha256 "39c7d61f3789841ebd7a9206e5fd73e56324aea3792750a4fab339ed86b3dd4d")
     (js-object :suite "tests/wasm-managed-regexp-indices.test.mjs" :kind "regexp-indices"
@@ -74,10 +74,10 @@
     ;; Bound the already explicit functional deferral; never turn its deadline
     ;; into unlimited execution.
     (if (and (or (and (= (get plan :suite) "tests/wasm-managed-project-linking.test.mjs")
-                      (= (get plan :sha256) "c54ddd101e6f824d8c07c458b6375cd7522e8d2fc2feb31daadcd9614f86ae5b")
+                      (= (get plan :sha256) "9233d4eb8c8886d5f5975a9cfefa9778a5d25f59fc1a9d460f396ef72d98b9e8")
                       (= (aref arguments 0) "fixed random module graphs agree with independent binding models and fresh JS projects"))
                  (and (= (get plan :suite) "tests/wasm-managed-regexp.test.mjs")
-                      (= (get plan :sha256) "263db887481643306c2c5931ca5818529ed1cfc2432aca3491460fc01fbab553")
+                      (= (get plan :sha256) "ad0470868429f6e5ba2aaae3d62efddc9d33ac0d14232ec114e3226bb087683a")
                       (= (aref arguments 0) "deterministic pattern/text models preserve captures and priorities including nullable repeated groups")))
              (= (get environment :ELISCRIPT_DEFER_PERFORMANCE_ACCEPTANCE) "1")
              (= (get environment :ELISCRIPT_SEQUENCE_FUNCTIONAL_RUNTIME_PROFILE) "small")

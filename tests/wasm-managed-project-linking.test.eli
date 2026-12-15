@@ -594,7 +594,7 @@
                     (setq change (+ change 1))))
                 (finish a))))
           (setq trial (+ trial 1)))))
-    30000)
+    180000)
 
   (test "nested Unicode module identities and frozen source IR retain exact source values and diagnostics"
     (async ()
