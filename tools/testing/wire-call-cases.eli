@@ -7,7 +7,7 @@
   (import "./maintained-suite-source.mjs" maintainedSuiteSource sourceCall rewriteSourceForms compileMaintainedSuite)
   (defconst wireCallSuite "tests/wasm-managed-wire-selfhosted.test.mjs")
   (defconst wireCallGround "tests/wasm-managed-wire-test-ground.mjs")
-  (defconst wireCallSha "98be2541a1f5e46093a9d85a441d68d729c263c321bb64d4f290771f583f4f06")
+  (defconst wireCallSha "38ba2acbcf82b838649d962fad65078b41c79cae4aa9092536c6bdb3d6191e48")
   (defvar active undefined)
   (defun wireCallProfile (environment)
     (and (= (get environment :ELISCRIPT_DEFER_PERFORMANCE_ACCEPTANCE) "1")

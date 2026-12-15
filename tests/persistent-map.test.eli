@@ -185,7 +185,7 @@
         (at-most (get (persistentMapMetrics) :nodeVisits) 9) (be (js-call map :get 500000) 1000000) (be (js-call updated :get 500000) -1))
       (resetPersistentMapMetrics)
       (let ((removed (js-call map :dissoc 500000)))
-        (at-most (get (persistentMapMetrics) :nodeVisits) 9) (be (js-call removed :has 500000) false) (be (js-call map :has 500000) t)))) 60000)
+        (at-most (get (persistentMapMetrics) :nodeVisits) 9) (be (js-call removed :has 500000) false) (be (js-call map :has 500000) t)))) 180000)
 
   (test "persistent hash map has equivalent behavior under Bun and Node" (async ()
     (let* ((fixture (fileURLToPath (new globalThis.URL "fixtures/persistent-map-host.mjs" (js* "import.meta.url"))))

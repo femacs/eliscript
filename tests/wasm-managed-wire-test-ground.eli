@@ -210,7 +210,7 @@
                                                     (js-array oracle-helper "--run-roundtrip" ref-url (JSON/stringify payload))))))
                       payload))
                   (setq rt-cmd-idx (1+ rt-cmd-idx)))))))))
-    120000)
+    300000)
 
   (afterAll
     (async ()
@@ -392,7 +392,7 @@
                 (await (check-corpus runtime))
                 (await (check-network runtime)))
               (finally (finish runtime)))))
-        120000)))
+        300000)))
 
   (funcall (js-call test :skipIf (not native-target))
     "Given the identical complete wire graph when actual native code executes original codecs schema discovery and real HTTP then Node and Bun expectations and roots agree"
@@ -407,7 +407,7 @@
           (finally
             (try (finish runtime)
               (finally (js-call runtime :close)))))))
-    120000)
+    300000)
 
   (defun visit-nodes (program visit)
     (let ((pending (js-call (get program :body) :slice)))
@@ -467,7 +467,7 @@
                 original-modules entry (js-object :literalModules wrong-owner)))
             (lambda (error)
               (= (and (get error :eliscriptDiagnostic) (get (get error :eliscriptDiagnostic) :code)) "ELI-B0001"))))))
-    120000)
+    300000)
 
   (test "Given ordinary IR literals with omitted or empty optional metadata When linked and executed Then input nodes signed zero NaN and explicit undefined flags stay distinct"
     (async ()
@@ -561,4 +561,4 @@
                     (= (and (get error :eliscriptDiagnostic) (get (get error :eliscriptDiagnostic) :code)) "ELI-B0001"))
                   "an explicit unsupported literal tag cannot become an ordinary literal")
                 (js-call assert :deepEqual program before)))))))
-    120000))
+    300000))

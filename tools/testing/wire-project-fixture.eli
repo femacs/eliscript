@@ -8,7 +8,7 @@
   (import "../backends/compiler-build.mjs" independentCompilerResources)
   (import "../backends/managed-runtime.mjs" compileManagedWasmModule createManagedProjectFacades createManagedModuleGraph readManagedModuleMetadata)
   (defun wireFixtureFunctionalProfile (sourceSha environment)
-    (and (= sourceSha "98be2541a1f5e46093a9d85a441d68d729c263c321bb64d4f290771f583f4f06")
+    (and (= sourceSha "38ba2acbcf82b838649d962fad65078b41c79cae4aa9092536c6bdb3d6191e48")
       (= (get environment :ELISCRIPT_DEFER_PERFORMANCE_ACCEPTANCE) "1")
       (= (get environment :ELISCRIPT_SEQUENCE_FUNCTIONAL_RUNTIME_PROFILE) "small")))
   (defconst wireFunctionalTitles (js-array

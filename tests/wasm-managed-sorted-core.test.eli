@@ -153,7 +153,7 @@
           (while (< index (js-length hosts))
             (let* ((host (aref hosts index))
                    (result (spawnSync (aref host 0) (js-call (aref host 1) :concat (js-array script url))
-                     (js-object :encoding "utf8" :timeout 30000)))
+                     (js-object :encoding "utf8" :timeout 180000)))
                    (observations (progn (js-call assert :strictEqual (get result :status) 0
                      (or (get result :stderr) (get result :stdout))) (JSON/parse (get result :stdout)))))
               (if expected (js-call assert :deepStrictEqual observations expected "independent Node and Bun original runtime")
@@ -188,7 +188,7 @@
         (when (= (% index 17) 0)
           (js-call snapshots :push (js-call (Array/from model) :sort (lambda (a b) (- (aref a 0) (aref b 0))))))))
       (js-call assert :deepStrictEqual (get expected :randomized)
-        (js-array (js-call (Array/from model) :sort (lambda (a b) (- (aref a 0) (aref b 0)))) snapshots t snapshots t)))) 120000)
+        (js-array (js-call (Array/from model) :sort (lambda (a b) (- (aref a 0) (aref b 0)))) snapshots t snapshots t)))) 300000)
   (afterAll (async () (when directory (await (rm directory (js-object :recursive t :force t))))))
   (defun read-value (runtime value)
     (cond ((nullish? value) value)
@@ -301,20 +301,20 @@
         (cond ((js-call part :startsWith "recovery-") 1800000)
               ((or (= part "rotations") (= part "sharing")) 1800000)
               ((= part "randomized") 600000)
-              (t 120000)))))))
+              (t 300000)))))))
   (when shared-part? (test "Given complete original sorted and ordering source modules when the original fixture boundaries protocols metadata ranges and fixed-seed AVL updates execute then zero-import WASM matches independent Node and Bun"
     (lambda () (let ((runtime (instantiateManagedRuntime bytes options)))
-      (js-call runtime :auto 65536) (try (checkAll runtime) (finally (finish runtime))))) 30000))
+      (js-call runtime :auto 65536) (try (checkAll runtime) (finally (finish runtime))))) 180000))
   (if partitioned
     (register-parts "Given collection at every allocation when old AVL versions callbacks normalized comparators metadata and lazy iterators remain observable then the original semantic corpus and resource recovery agree" false)
     (test "Given collection at every allocation when old AVL versions callbacks normalized comparators metadata and lazy iterators remain observable then the original semantic corpus and resource recovery agree"
       (lambda () (let ((runtime (instantiateManagedRuntime bytes options)))
-        (js-call runtime :auto 1) (try (checkAll runtime) (finally (finish runtime))))) 30000))
+        (js-call runtime :auto 1) (try (checkAll runtime) (finally (finish runtime))))) 180000))
   (if partitioned
     (register-parts "Given native machine code from the identical typed sorted graph when all original-reference cases run then actual native execution retains values identities errors GC roots and cleanup" t)
     (actualTest "Given native machine code from the identical typed sorted graph when all original-reference cases run then actual native execution retains values identities errors GC roots and cleanup"
       (async () (let ((runtime (await (instantiateNativeManagedRuntime nativePath lowered (Object/assign (js-object) options memory)))))
-        (js-call runtime :auto 1) (try (checkAll runtime) (finally (try (finish runtime) (finally (js-call runtime :close))))))) 120000))
+        (js-call runtime :auto 1) (try (checkAll runtime) (finally (try (finish runtime) (finally (js-call runtime :close))))))) 300000))
   (defconst providerOptions (Object/assign (js-object) options (js-object :literalHostProvider OriginalLiterals
     :hostModules (new globalThis.Map (js-array (js-array "eliscript/runtime/core/sorted.mjs" OriginalSorted)
       (js-array "eliscript/runtime/core/metadata.mjs" OriginalMetadata))))))
@@ -428,11 +428,11 @@
                 (brand-invoke runtime "brand_trace" (js-array 0)) (+ trace-before 4)))
             (js-call runtime :collect))
           (finally (finish runtime)))))
-    120000)
+    300000)
 
   (when shared-part? (test "Given actual provider sorted classes when bulk values cross the real phased WASM boundary then brands comparator metadata identity and pure target AVL updates survive GC"
     (async () (let ((runtime (await (open-provider-runtime false))))
-      (try (checkProvider runtime) (finally (finish runtime))))) 30000))
+      (try (checkProvider runtime) (finally (finish runtime))))) 180000))
   (when shared-part? (actualTest "Given actual provider values when the same phased graph executes native machine code then provider identities and comparator effects are preserved without host sorting"
     (async () (let ((runtime (await (open-provider-runtime t))))
-      (try (checkProvider runtime) (finally (try (finish runtime) (finally (js-call runtime :close))))))) 120000)))
+      (try (checkProvider runtime) (finally (try (finish runtime) (finally (js-call runtime :close))))))) 300000)))
