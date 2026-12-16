@@ -519,7 +519,7 @@
   },
   "source": {
     "algorithm": "sha256",
-    "digest": "f96cf6b9d057ef9470c3dfbb4cf4577c46340725053738326594a64a7931ee05",
+    "digest": "7a15cd02c4edcfb6b7472735e83125be7facec34ffee0b89dcd6dada34c100ad",
     "files": [
       {
         "file": "bin/eliscript",
@@ -747,7 +747,7 @@
       },
       {
         "file": "package.json",
-        "sha256": "d0e680a8cdefe264eaec18aa8f64b67b96cd3a433cd7f5048aa708e3abfbdcab"
+        "sha256": "b1da6835941183a8730d3d972c5446af2760b28bfce631654e39a7e267a422cf"
       },
       {
         "file": "platform/browser.eli",
