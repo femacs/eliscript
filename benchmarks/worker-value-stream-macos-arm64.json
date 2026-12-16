@@ -19,22 +19,22 @@
   },
   "memory": {
     "unit": "KiB",
-    "sampleCount": 32754,
+    "sampleCount": 32723,
     "emacs": {
-      "baseline": 32592,
-      "peak": 1038976,
-      "delta": 1006384,
-      "peakMiB": 1014.625
+      "baseline": 32688,
+      "peak": 1005888,
+      "delta": 973200,
+      "peakMiB": 982.3125
     },
     "worker": {
-      "baseline": 31488,
-      "peak": 714432,
-      "delta": 682944,
-      "peakMiB": 697.6875
+      "baseline": 30096,
+      "peak": 729520,
+      "delta": 699424,
+      "peakMiB": 712.421875
     },
-    "combinedPeak": 1672256,
-    "combinedPeakMiB": 1633.0625,
-    "sumOfProcessPeaks": 1753408
+    "combinedPeak": 1735408,
+    "combinedPeakMiB": 1694.734375,
+    "sumOfProcessPeaks": 1735408
   },
   "budgetsMiB": {
     "emacsPeak": 2048,
@@ -42,19 +42,19 @@
     "combinedPeak": 2560
   },
   "timingsMs": {
-    "datasetConstruction": 58.255910873413086,
-    "sourceHash": 946.2921619415283,
-    "roundTrip": 13446.311950683594,
-    "resultHash": 1313.0881786346436,
+    "datasetConstruction": 48.68507385253906,
+    "sourceHash": 995.4907894134521,
+    "roundTrip": 14262.70604133606,
+    "resultHash": 2264.5928859710693,
     "worker": {
-      "moduleLoadMs": 27.33849999999984,
+      "moduleLoadMs": 25.330458000000363,
       "moduleCacheHit": false,
-      "moduleDigest": "(1797439795814048863 . 1000000000):917:3646729:16777229",
+      "moduleDigest": "(1797454580655973060 . 1000000000):917:3646345:16777227",
       "sourceMapLoaded": true,
       "sourceMapCount": 1,
-      "executionMs": 102.89158300000054,
-      "serializationMs": 6243.931166,
-      "workerMs": 13152.781291000001,
+      "executionMs": 105.84004099999947,
+      "serializationMs": 5793.617749999999,
+      "workerMs": 13339.984958000001,
       "valueStream": {
         "framing": "eliscript-value-chunks",
         "argumentChunks": 32768,
@@ -64,7 +64,7 @@
         "maxTextPartUnits": 8192
       }
     },
-    "total": 15809.230089187622
+    "total": 17613.10315132141
   },
   "host": {
     "systemType": "darwin",
@@ -171,8 +171,8 @@
     "preparedCompiler": {
       "format": "eliscript-prepared-stage3",
       "fixedPointFileCount": 355,
-      "sourceSha256": "604ff487bccd58c244cfb435bfd30374a2b9969c12ab775dc71c6647a5190a9a",
-      "productSha256": "d939ed373c5564ebe148cb305b2e61f80725f1459457ac198f36c2b9fa5700fa"
+      "sourceSha256": "ce253416171ff6e5bb3c764ed811512c84c9e17f37cb3f91e80c3178684d9b4e",
+      "productSha256": "886fb01a3735727f14b016cc1bc0e03d8bce8b9d593a5c44037413a3cd9c50f5"
     }
   },
   "error": null
