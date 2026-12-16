@@ -34,7 +34,7 @@
   (defconst caller-lowered-runtime-cache (new globalThis.WeakMap))
   (defconst owned-memory-runtime-sources (new globalThis.WeakSet))
   (defconst runtime-ir-fingerprint
-    (js* "/* @eliscript-js-host-fastpath */ (root) => { let h1 = 2166136261 >>> 0, h2 = 33554467 >>> 0, steps = 0; const stack = [root], keyCache = Object.create(null), strCache = new Map(); const mix = (x) => { h1 = Math.imul(h1 ^ x, 16777619) >>> 0; h2 = Math.imul(h2 ^ (x + 0x9e3779b9), 2246822507) >>> 0; }; const shash = (s) => { let v = strCache.get(s); if (v !== undefined) return v; let h = 2166136261 >>> 0; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619) >>> 0; if (strCache.size < 4096) strCache.set(s, h); return h; }; const khash = (s) => { let v = keyCache[s]; if (v !== undefined) return v; let h = 2166136261 >>> 0; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619) >>> 0; keyCache[s] = h; return h; }; const inline = (v) => { if (v === null) { mix(1); return true; } if (v === undefined) { mix(2); return true; } const t = typeof v; if (t === 'string') { mix(3); mix(shash(v)); return true; } if (t === 'number') { mix(4); if (Number.isNaN(v)) mix(11); else if (Object.is(v, -0)) mix(12); else if (Number.isInteger(v)) mix(v | 0); else mix(shash(String(v))); return true; } if (t === 'boolean') { mix(5); mix(v ? 13 : 14); return true; } return false; }; while (stack.length > 0) { const v = stack.pop(); steps++; if (steps > 6000000) return null; if (inline(v)) continue; const t = typeof v; if (t !== 'object') return null; if (Array.isArray(v)) { mix(6); mix(v.length); for (let i = 0; i < v.length; i++) { const c = v[i]; if (!inline(c)) stack.push(c); } continue; } if (v.kind === undefined && v.filename !== undefined && v.start !== undefined && v.end !== undefined) { mix(20); if (typeof v.filename === 'string') { mix(3); mix(shash(v.filename)); } else mix(30); mix(v.start | 0); mix(v.end | 0); mix(v.line === undefined ? 31 : (v.line | 0)); mix(v.column === undefined ? 31 : (v.column | 0)); mix(v.endLine === undefined ? 31 : (v.endLine | 0)); mix(v.endColumn === undefined ? 31 : (v.endColumn | 0)); continue; } mix(7); let count = 0; for (const k in v) { mix(8); mix(khash(k)); const c = v[k]; if (!inline(c)) stack.push(c); count++; } mix(count); } return (h1.toString(16) + ':' + h2.toString(16)); }"))
+    (js* "/* @eliscript-js-host-fastpath */ (root) => { let h1 = 2166136261 >>> 0, h2 = 33554467 >>> 0, steps = 0; const stack = [root]; const keyCache = Object.create(null); const strCache = new Map(); const INC1 = 0x9e3779b9; while (stack.length > 0) { const v = stack.pop(); if (++steps > 6000000) return null; const t = typeof v; if (t === 'object') { if (v === null) { h1 = Math.imul(h1 ^ 1, 16777619) >>> 0; h2 = Math.imul(h2 ^ (1 + INC1), 2246822507) >>> 0; continue; } if (Array.isArray(v)) { const n = v.length; h1 = Math.imul(h1 ^ 6, 16777619) >>> 0; h2 = Math.imul(h2 ^ (6 + INC1), 2246822507) >>> 0; h1 = Math.imul(h1 ^ n, 16777619) >>> 0; h2 = Math.imul(h2 ^ (n + INC1), 2246822507) >>> 0; for (let i = 0; i < n; i++) { const c = v[i]; if (c !== null && typeof c === 'object') stack.push(c); else if (c === null) { h1 = Math.imul(h1 ^ 1, 16777619) >>> 0; h2 = Math.imul(h2 ^ (1 + INC1), 2246822507) >>> 0; } else if (c === undefined) { h1 = Math.imul(h1 ^ 2, 16777619) >>> 0; h2 = Math.imul(h2 ^ (2 + INC1), 2246822507) >>> 0; } else { const ct = typeof c; if (ct === 'string') { let sh = strCache.get(c); if (sh === undefined) { sh = 2166136261 >>> 0; for (let j = 0; j < c.length; j++) sh = Math.imul(sh ^ c.charCodeAt(j), 16777619) >>> 0; if (strCache.size < 65536) strCache.set(c, sh); } h1 = Math.imul(h1 ^ (3 + sh), 16777619) >>> 0; h2 = Math.imul(h2 ^ (3 + sh + INC1), 2246822507) >>> 0; } else if (ct === 'number') { let x; if (Number.isNaN(c)) x = 11; else if (Object.is(c, -0)) x = 12; else if (Number.isInteger(c)) x = c | 0; else { const s = String(c); let sh = strCache.get(s); if (sh === undefined) { sh = 2166136261 >>> 0; for (let j = 0; j < s.length; j++) sh = Math.imul(sh ^ s.charCodeAt(j), 16777619) >>> 0; if (strCache.size < 65536) strCache.set(s, sh); } x = sh; } h1 = Math.imul(h1 ^ (4 + x), 16777619) >>> 0; h2 = Math.imul(h2 ^ (4 + x + INC1), 2246822507) >>> 0; } else if (ct === 'boolean') { const x = c ? 13 : 14; h1 = Math.imul(h1 ^ x, 16777619) >>> 0; h2 = Math.imul(h2 ^ (x + INC1), 2246822507) >>> 0; } else return null; } } continue; } if (v.kind === undefined && v.filename !== undefined && v.start !== undefined && v.end !== undefined) { let mixed = 20; let s = v.filename; if (typeof s === 'string') { let sh = strCache.get(s); if (sh === undefined) { sh = 2166136261 >>> 0; for (let j = 0; j < s.length; j++) sh = Math.imul(sh ^ s.charCodeAt(j), 16777619) >>> 0; if (strCache.size < 65536) strCache.set(s, sh); } mixed = Math.imul(mixed ^ (3 + sh), 16777619) >>> 0; } else mixed = Math.imul(mixed ^ 30, 16777619) >>> 0; mixed = Math.imul(mixed ^ (v.start | 0), 16777619) >>> 0; mixed = Math.imul(mixed ^ (v.end | 0), 16777619) >>> 0; mixed = Math.imul(mixed ^ (v.line === undefined ? 31 : (v.line | 0)), 16777619) >>> 0; mixed = Math.imul(mixed ^ (v.column === undefined ? 31 : (v.column | 0)), 16777619) >>> 0; mixed = Math.imul(mixed ^ (v.endLine === undefined ? 31 : (v.endLine | 0)), 16777619) >>> 0; mixed = Math.imul(mixed ^ (v.endColumn === undefined ? 31 : (v.endColumn | 0)), 16777619) >>> 0; h1 = Math.imul(h1 ^ mixed, 16777619) >>> 0; h2 = Math.imul(h2 ^ (mixed + INC1), 2246822507) >>> 0; continue; } h1 = Math.imul(h1 ^ 7, 16777619) >>> 0; h2 = Math.imul(h2 ^ (7 + INC1), 2246822507) >>> 0; let count = 0; for (const k in v) { let kh = keyCache[k]; if (kh === undefined) { kh = 2166136261 >>> 0; for (let j = 0; j < k.length; j++) kh = Math.imul(kh ^ k.charCodeAt(j), 16777619) >>> 0; keyCache[k] = kh; } h1 = Math.imul(h1 ^ (8 + kh), 16777619) >>> 0; h2 = Math.imul(h2 ^ (8 + kh + INC1), 2246822507) >>> 0; const c = v[k]; if (c !== null && typeof c === 'object') stack.push(c); else if (c === null) { h1 = Math.imul(h1 ^ 1, 16777619) >>> 0; h2 = Math.imul(h2 ^ (1 + INC1), 2246822507) >>> 0; } else if (c === undefined) { h1 = Math.imul(h1 ^ 2, 16777619) >>> 0; h2 = Math.imul(h2 ^ (2 + INC1), 2246822507) >>> 0; } else { const ct = typeof c; if (ct === 'string') { let sh = strCache.get(c); if (sh === undefined) { sh = 2166136261 >>> 0; for (let j = 0; j < c.length; j++) sh = Math.imul(sh ^ c.charCodeAt(j), 16777619) >>> 0; if (strCache.size < 65536) strCache.set(c, sh); } h1 = Math.imul(h1 ^ (3 + sh), 16777619) >>> 0; h2 = Math.imul(h2 ^ (3 + sh + INC1), 2246822507) >>> 0; } else if (ct === 'number') { let x; if (Number.isNaN(c)) x = 11; else if (Object.is(c, -0)) x = 12; else if (Number.isInteger(c)) x = c | 0; else { const s = String(c); let sh = strCache.get(s); if (sh === undefined) { sh = 2166136261 >>> 0; for (let j = 0; j < s.length; j++) sh = Math.imul(sh ^ s.charCodeAt(j), 16777619) >>> 0; if (strCache.size < 65536) strCache.set(s, sh); } x = sh; } h1 = Math.imul(h1 ^ (4 + x), 16777619) >>> 0; h2 = Math.imul(h2 ^ (4 + x + INC1), 2246822507) >>> 0; } else if (ct === 'boolean') { const x = c ? 13 : 14; h1 = Math.imul(h1 ^ x, 16777619) >>> 0; h2 = Math.imul(h2 ^ (x + INC1), 2246822507) >>> 0; } else return null; } count++; } h1 = Math.imul(h1 ^ count, 16777619) >>> 0; h2 = Math.imul(h2 ^ (count + INC1), 2246822507) >>> 0; continue; } if (v === null) { h1 = Math.imul(h1 ^ 1, 16777619) >>> 0; h2 = Math.imul(h2 ^ (1 + INC1), 2246822507) >>> 0; continue; } if (v === undefined) { h1 = Math.imul(h1 ^ 2, 16777619) >>> 0; h2 = Math.imul(h2 ^ (2 + INC1), 2246822507) >>> 0; continue; } if (t === 'string') { let sh = strCache.get(v); if (sh === undefined) { sh = 2166136261 >>> 0; for (let j = 0; j < v.length; j++) sh = Math.imul(sh ^ v.charCodeAt(j), 16777619) >>> 0; if (strCache.size < 65536) strCache.set(v, sh); } h1 = Math.imul(h1 ^ (3 + sh), 16777619) >>> 0; h2 = Math.imul(h2 ^ (3 + sh + INC1), 2246822507) >>> 0; } else if (t === 'number') { let x; if (Number.isNaN(v)) x = 11; else if (Object.is(v, -0)) x = 12; else if (Number.isInteger(v)) x = v | 0; else { const s = String(v); let sh = strCache.get(s); if (sh === undefined) { sh = 2166136261 >>> 0; for (let j = 0; j < s.length; j++) sh = Math.imul(sh ^ s.charCodeAt(j), 16777619) >>> 0; if (strCache.size < 65536) strCache.set(s, sh); } x = sh; } h1 = Math.imul(h1 ^ (4 + x), 16777619) >>> 0; h2 = Math.imul(h2 ^ (4 + x + INC1), 2246822507) >>> 0; } else if (t === 'boolean') { const x = v ? 13 : 14; h1 = Math.imul(h1 ^ x, 16777619) >>> 0; h2 = Math.imul(h2 ^ (x + INC1), 2246822507) >>> 0; } else return null; } return (h1 >>> 0).toString(16) + ':' + (h2 >>> 0).toString(16); }"))
   (defvar next-runtime-id 1)
   (defconst runtime-memory-access-ops (new globalThis.Set (js-array
     "load-u8" "load-u16" "load-u32" "load-f64" "load-v64" "load-bits64"
@@ -179,22 +179,43 @@
             (js-call lowered-memory-runtime-cache :set runtime-program cached))
           (clone-lowered-memory-runtime cached))
         ;; Caller-owned IR remains valid input even when nested constants or
-        ;; source spans are edited in place, so reuse is guarded by a complete
-        ;; structural fingerprint of every reachable value and property name.
+        ;; source spans are edited in place. Delay fingerprint work until a
+        ;; runtime object is actually reused, so one-off compilations pay no
+        ;; hashing overhead while repeated lowerings can still reuse safely.
         (if (and (not (nil? runtime-program)) (= (value-type runtime-program) "object"))
-          (let* ((cached (js-call caller-lowered-runtime-cache :get runtime-program))
-                 (proof (funcall runtime-ir-fingerprint runtime-program)))
-            (if (and cached proof (eq proof (get cached :proof)))
-              (clone-lowered-memory-runtime (get cached :lowered))
-              (let ((lowered (lower-memory-program runtime-program))
-                    (after (funcall runtime-ir-fingerprint runtime-program)))
-                (register-lowered-runtime-bodies lowered)
-                (if (and proof after (eq proof after))
-                  (progn
-                    (js-call caller-lowered-runtime-cache :set runtime-program
-                      (js-object :proof after :lowered lowered))
-                    (clone-lowered-memory-runtime lowered))
-                  lowered))))
+          (let ((entry (js-call caller-lowered-runtime-cache :get runtime-program)))
+            (cond
+              ((nullish? entry)
+               (let ((lowered (lower-memory-program runtime-program)))
+                 (register-lowered-runtime-bodies lowered)
+                 (js-call caller-lowered-runtime-cache :set runtime-program
+                   (js-object :visits 1 :cacheable t))
+                 lowered))
+              ((< (get entry :visits 0) 2)
+               (let ((lowered (lower-memory-program runtime-program)))
+                 (register-lowered-runtime-bodies lowered)
+                 (put entry :visits (1+ (get entry :visits 0)))
+                 lowered))
+              ((eq (get entry :cacheable) false)
+               (let ((lowered (lower-memory-program runtime-program)))
+                 (register-lowered-runtime-bodies lowered)
+                 lowered))
+              (t
+               (let* ((proof (funcall runtime-ir-fingerprint runtime-program))
+                      (saved (get entry :proof)))
+                 (if (and proof (not (undefined? saved)) (eq proof saved))
+                   (clone-lowered-memory-runtime (get entry :lowered))
+                   (let ((lowered (lower-memory-program runtime-program)))
+                     (register-lowered-runtime-bodies lowered)
+                     (if proof
+                       (progn
+                         (put entry :proof proof)
+                         (put entry :lowered lowered)
+                         (put entry :visits (1+ (get entry :visits 0)))
+                         (clone-lowered-memory-runtime lowered))
+                       (progn
+                         (put entry :cacheable false)
+                         lowered))))))))
           (let ((lowered (lower-memory-program runtime-program)))
             (register-lowered-runtime-bodies lowered)
             lowered)))))
