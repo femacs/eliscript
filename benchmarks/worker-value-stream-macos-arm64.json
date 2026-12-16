@@ -19,22 +19,22 @@
   },
   "memory": {
     "unit": "KiB",
-    "sampleCount": 32787,
+    "sampleCount": 32754,
     "emacs": {
-      "baseline": 32752,
-      "peak": 1516080,
-      "delta": 1483328,
-      "peakMiB": 1480.546875
+      "baseline": 32592,
+      "peak": 1038976,
+      "delta": 1006384,
+      "peakMiB": 1014.625
     },
     "worker": {
-      "baseline": 31520,
-      "peak": 722624,
-      "delta": 691104,
-      "peakMiB": 705.6875
+      "baseline": 31488,
+      "peak": 714432,
+      "delta": 682944,
+      "peakMiB": 697.6875
     },
-    "combinedPeak": 2238704,
-    "combinedPeakMiB": 2186.234375,
-    "sumOfProcessPeaks": 2238704
+    "combinedPeak": 1672256,
+    "combinedPeakMiB": 1633.0625,
+    "sumOfProcessPeaks": 1753408
   },
   "budgetsMiB": {
     "emacsPeak": 2048,
@@ -42,19 +42,19 @@
     "combinedPeak": 2560
   },
   "timingsMs": {
-    "datasetConstruction": 53.12705039978027,
-    "sourceHash": 996.5779781341553,
-    "roundTrip": 11539.96205329895,
-    "resultHash": 1283.3540439605713,
+    "datasetConstruction": 58.255910873413086,
+    "sourceHash": 946.2921619415283,
+    "roundTrip": 13446.311950683594,
+    "resultHash": 1313.0881786346436,
     "worker": {
-      "moduleLoadMs": 9.574958000000152,
+      "moduleLoadMs": 27.33849999999984,
       "moduleCacheHit": false,
-      "moduleDigest": "(1797273090927115208 . 1000000000):917:3153708:16777231",
+      "moduleDigest": "(1797439795814048863 . 1000000000):917:3646729:16777229",
       "sourceMapLoaded": true,
       "sourceMapCount": 1,
-      "executionMs": 106.71358400000008,
-      "serializationMs": 5790.339583,
-      "workerMs": 11404.960458,
+      "executionMs": 102.89158300000054,
+      "serializationMs": 6243.931166,
+      "workerMs": 13152.781291000001,
       "valueStream": {
         "framing": "eliscript-value-chunks",
         "argumentChunks": 32768,
@@ -64,11 +64,11 @@
         "maxTextPartUnits": 8192
       }
     },
-    "total": 13917.251825332642
+    "total": 15809.230089187622
   },
   "host": {
     "systemType": "darwin",
-    "systemConfiguration": "aarch64-apple-darwin25.6.0",
+    "systemConfiguration": "aarch64-apple-darwin24.6.0",
     "emacsVersion": "32.0.50",
     "bunVersion": "1.4.5"
   },
@@ -171,8 +171,8 @@
     "preparedCompiler": {
       "format": "eliscript-prepared-stage3",
       "fixedPointFileCount": 355,
-      "sourceSha256": "b570f93d972b0763a2a0f729a171923fbe9612ef8d74b433f4dcccadacccf5d3",
-      "productSha256": "ed31eb99a7880c74b639ea33129355798ebcaeaf2c9901dda3e2c18b1211241f"
+      "sourceSha256": "604ff487bccd58c244cfb435bfd30374a2b9969c12ab775dc71c6647a5190a9a",
+      "productSha256": "d939ed373c5564ebe148cb305b2e61f80725f1459457ac198f36c2b9fa5700fa"
     }
   },
   "error": null
