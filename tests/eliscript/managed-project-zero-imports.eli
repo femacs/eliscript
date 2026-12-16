@@ -64,7 +64,7 @@
     (setq directory (await (realpath (await (mkdtemp (resolve (tmpdir) "eliscript-project-zero-imports-"))))))
     (setq backend (await (buildBackends (js-object :outputRoot directory))))
     (setq runtime (js-call (get backend :compiler) :compile_ir_string
-      (await (readFile (resolve root "bootstrap/runtime/memory.eli") "utf8")) "runtime.eli"))) 600000)
+      (await (readFile (resolve root "bootstrap/runtime/memory.eli") "utf8")) "runtime.eli"))) 120000)
   (afterAll (async ()
     (setq backend undefined runtime undefined)
     (when directory (await (rm directory (js-object :recursive t :force t))))))
@@ -220,7 +220,7 @@
                     (when (get adapter :close) (js-call adapter :close)))
                   (js-call graph :close))))
             (setq index (1+ index))))
-        (js-call assert :strictEqual (JSON/stringify records) before))) 600000)
+        (js-call assert :strictEqual (JSON/stringify records) before))) 120000)
 
   (test "pure phased projects retain actual zero imports and canonical ESM bindings through calls throws and returned closures"
     (async ()
@@ -323,7 +323,7 @@
                   (js-call assert :strictEqual (get (js-call adapter :stats) :frameDepth) 0)
                   (when (get adapter :close) (js-call adapter :close)))
                 (js-call graph :close))))
-          (setq index (1+ index))))) 600000)
+          (setq index (1+ index))))) 120000)
 
   (test "source boundary ownership never probes descriptors or replaces the original Proxy owner"
     (lambda ()
@@ -650,7 +650,7 @@
                     (js-call assert :strictEqual (get (js-call adapter :stats) :frameDepth) 0)
                     (when (get adapter :close) (js-call adapter :close))))))
             (setq index (1+ index))))
-        (js-call assert :strictEqual (JSON/stringify program) before))) 600000)
+        (js-call assert :strictEqual (JSON/stringify program) before))) 120000)
   (test "the real hashString keeps omitted undefined null and explicit tag defaults distinct"
     (async ()
       (let* ((compiler (get backend :compiler))
@@ -714,7 +714,7 @@
                     (js-call assert :strictEqual (get (js-call adapter :stats) :frameDepth) 0)
                     (when (get adapter :close) (js-call adapter :close))))))
             (setq index (1+ index))))
-        (js-call assert :strictEqual (JSON/stringify state) before))) 600000)
+        (js-call assert :strictEqual (JSON/stringify state) before))) 120000)
   (test "the real wire instance predicate preserves hasInstance lookup coercion and invalid RHS refusal without raw JavaScript"
     (async ()
       (let* ((compiler (get backend :compiler))
@@ -791,7 +791,7 @@
                     (js-call assert :strictEqual (get (js-call adapter :stats) :frameDepth) 0)
                     (when (get adapter :close) (js-call adapter :close))))))
             (setq index (1+ index))))
-        (js-call assert :strictEqual (JSON/stringify wire) before))) 600000)
+        (js-call assert :strictEqual (JSON/stringify wire) before))) 120000)
   (test "the real Function hasInstance intrinsic preserves bound delegation prototype order metadata and original throws"
     (async ()
       (let* ((compiler (get backend :compiler))
@@ -980,7 +980,7 @@
                     (js-call assert :strictEqual (get (js-call adapter :stats) :frameDepth) 0)
                     (when (get adapter :close) (js-call adapter :close))))))
             (setq position (1+ position))))
-        (js-call assert :strictEqual (JSON/stringify modules) before))) 600000)
+        (js-call assert :strictEqual (JSON/stringify modules) before))) 120000)
   (test "unreachable persistent syntax never publishes absent literal boundary bindings"
     (async ()
       (let* ((compiler (get backend :compiler))
@@ -998,7 +998,7 @@
         (js-call assert :deepStrictEqual
           (js-call (get (get (get lowered :descriptor) :project) :modules) :map (lambda (item) (get item :id)))
           (js-array "main.mjs"))
-        (js-call assert :strictEqual (JSON/stringify modules) before))) 600000)
+        (js-call assert :strictEqual (JSON/stringify modules) before))) 120000)
   (test "the unchanged local recursive source completes its ten thousand mutual tail calls on both real targets"
     (async ()
       (let* ((source (await (readFile (resolve root "tests/fixtures/local-recursive-functions.eli") "utf8")))
@@ -1078,7 +1078,7 @@
                         (catch error (unless cleanup-failed (setq cleanup error cleanup-failed t))))))
                     (when (and cleanup-failed (not failed)) (throw cleanup)))))))
           (setq position (1+ position)))
-        (js-call assert :strictEqual (JSON/stringify program) before))) 600000)
+        (js-call assert :strictEqual (JSON/stringify program) before))) 120000)
   (test "real external capabilities retain both original declared imports in phased projects"
     (lambda ()
       (let* ((program (js-call (get backend :compiler) :compile_ir_string
@@ -1185,7 +1185,7 @@
                         (catch error (unless cleanup-failed (setq cleanup error cleanup-failed t))))))
                     (when (and cleanup-failed (not failed)) (throw cleanup)))))))
           (setq position (1+ position)))
-        (js-call assert :strictEqual (JSON/stringify program) before))) 600000)
+        (js-call assert :strictEqual (JSON/stringify program) before))) 120000)
   ;; Read the actual import's type index instead of inferring its signature
   ;; from descriptor metadata or requiring optional engine type reflection.
   (defun owned-binding-wasm-word (bytes cursor)
@@ -1795,7 +1795,7 @@
   ;; available unchanged. Explicit performance deferral never marks it passed.
   (funcall (currentPerformanceTest test)
     "owned map and ordinary methods stay import free while the complete original async fixture retains its exact host ABI"
-    (async () (await (runOwnedBindingsAcceptance 10000))) 600000)
+    (async () (await (runOwnedBindingsAcceptance 10000))) 120000)
   (test "complete owned async fixture preserves every semantic assertion with a bounded functional map input"
-    (async () (await (runOwnedBindingsAcceptance 2))) 600000)
+    (async () (await (runOwnedBindingsAcceptance 2))) 120000)
 )

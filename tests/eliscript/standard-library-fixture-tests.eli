@@ -401,7 +401,7 @@
                     (lambda (item) (get (get item :originalCase) :title)))) :size) 6)
                   (js-call assert :deepStrictEqual (js-call (js-call cases :map
                     (lambda (item) (get (get item :originalCase) :timeoutMs))) :sort (lambda (a b) (- a b)))
-                    (js-array 900000 900000 900000 900000 900000 900000))))
+                    (js-array 30000 30000 30000 120000 120000 120000))))
               (js-call (js-array (js-object) (js-object :ELISCRIPT_SEQUENCE_FUNCTIONAL_RUNTIME_PROFILE "small")
                                 (js-object :ELISCRIPT_DEFER_PERFORMANCE_ACCEPTANCE "1")) :forEach
                 (lambda (env)

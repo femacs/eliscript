@@ -45,7 +45,7 @@
         "tests/fixtures/managed-array-search-conversion.eli"))
     (js-object :suite "tests/wasm-managed-symbols.test.mjs"
       :archive "tests/wasm-managed-symbols-test-ground.mjs"
-      :sha256 "96703664742c4e78c3a07dab452e27a21aaddadef44e4562627bbe7a7454ce82" :count 35
+      :sha256 "843c896ce3d51dacdb47960cadb4e62aeeb2f05dd52138a08acacf2e48711551" :count 35
       :pairs (js-array
         (js-array "tests/eliscript/managed-symbols.eli" "tests/wasm-managed-symbols.test.mjs")
         (js-array "tests/eliscript/managed-symbols-node.eli" "tests/helpers/managed-symbols-node.mjs")
@@ -248,7 +248,7 @@
         (js-array "tests/eliscript/managed-runtime-cases.eli" "tests/helpers/managed-runtime-cases.mjs")
         (js-array "tests/eliscript/managed-runtime-install.eli" "tests/helpers/managed-runtime-install.mjs")))
     (js-object :suite "tests/wasm-managed-wire.test.mjs" :executedSuite "tests/wasm-managed-wire-selfhosted.test.mjs"
-      :archive "tests/wasm-managed-wire-test-ground.mjs" :sha256 "464400fac5fd1da001db6e200dd23e90c283daaa195c24b00763aaa1ce62e856" :count 5 :replay t
+      :archive "tests/wasm-managed-wire-test-ground.mjs" :sha256 "98be2541a1f5e46093a9d85a441d68d729c263c321bb64d4f290771f583f4f06" :count 5 :replay t
       :inputs (js-array "runtime/managed/managed-wire-http-rpc.eli" "runtime/managed/managed-wire-schema.eli" "runtime/managed/managed-wire-markdown.eli")
       :pairs (js-array
         (js-array "tools/testing/wire-project-fixture.eli" "tools/testing/wire-project-fixture.mjs")
@@ -271,7 +271,7 @@
         (js-array "tests/eliscript/managed-collection-affected.eli" "tests/helpers/managed-collection-affected.mjs")
         (js-array "tests/eliscript/managed-collection-install.eli" "tests/helpers/managed-collection-install.mjs")))
     (js-object :suite "tests/compiler-response-events.test.mjs" :archive "tests/compiler-response-events-test-ground.mjs"
-      :sha256 "d336ba1014546c703f098ec199d5edda28607bad6f37d32f2059310ec5ad9b43" :count 25 :replay false
+      :sha256 "52cc31a5aebb74de7453ffa920c57f8744a932e813d035a41d74732da3498e45" :count 25 :replay false
       :inputs (js-array "bootstrap/host/compiler-session.eli" "bootstrap/host/compiler-tools.eli")
       :pairs (js-array
         (js-array "tests/eliscript/compiler-response-events.eli" "tests/compiler-response-events.test.mjs")
@@ -290,7 +290,7 @@
         (js-array "tests/eliscript/standard-library-fixture-install.eli" "tests/helpers/standard-library-fixture-install.mjs")
         (js-array "tests/eliscript/standard-library-fixture-tests.eli" "tests/standard-library-fixture-selfhosted.test.mjs")))
     (js-object :suite "tests/wasm-managed-sorted-core.test.mjs" :archive "tests/wasm-managed-sorted-core.test.mjs"
-      :sha256 "610121966494699b766d59cc695d50b310af5149fb757a150fdbcd1fef7db437" :count 6 :replay t
+      :sha256 "1c8863bff7a509c2ee7ca76112ae011184d049de39162fe0e90dcdcfd4b0372f" :count 6 :replay t
       :pairs (js-array
         (js-array "tests/wasm-managed-sorted-core.test.eli" "tests/wasm-managed-sorted-core.test.mjs")
         (js-array "tools/testing/wire-call-cases.eli" "tools/testing/wire-call-cases.mjs")
@@ -572,10 +572,10 @@
             (js-array "tests/wasm-managed-typeof-paths.test.mjs" "d81be037aa65657cadd8c96eadece5f086c0281aa025570ad4fd6d8a33c43510")
             (js-array "tests/wasm-managed-array-callbacks.test.mjs" "1f151891db7e3fdc19f057deaeafc62f569cdbd1c9c6edaa0da0b5369ef10732")
             (js-array "tests/wasm-managed-array-splice.test.mjs" "947ceebb36b4822653b18f9e4d1cf3dd0131091a0405f212389fb8c416063fe0")
-            (js-array "tests/wasm-managed-project-linking.test.mjs" "9233d4eb8c8886d5f5975a9cfefa9778a5d25f59fc1a9d460f396ef72d98b9e8")
+            (js-array "tests/wasm-managed-project-linking.test.mjs" "c54ddd101e6f824d8c07c458b6375cd7522e8d2fc2feb31daadcd9614f86ae5b")
             (js-array "tests/wasm-managed-strings.test.mjs" "2a2d8a08e572598a8ea3cf46784db9df15627dfde663d4d9d2dbc62c1317802f")
             (js-array "tests/wasm-managed-text-constructors.test.mjs" "234124664c9acdaedc4d38d31404a6c25e08e8ed9886b0ecfbbdfde8c0e6d900")
-            (js-array "tests/wasm-managed-regexp.test.mjs" "ad0470868429f6e5ba2aaae3d62efddc9d33ac0d14232ec114e3226bb087683a")
+            (js-array "tests/wasm-managed-regexp.test.mjs" "263db887481643306c2c5931ca5818529ed1cfc2432aca3491460fc01fbab553")
             (js-array "tests/wasm-managed-regexp-exact.test.mjs" "39c7d61f3789841ebd7a9206e5fd73e56324aea3792750a4fab339ed86b3dd4d")
             (js-array "tests/wasm-managed-regexp-indices.test.mjs" "a04fb91cca4c8202e54dc5c400b6c5775032841f8ba7f2f128e41668f455f809")
             (js-array "tests/regexp-property-outlining.test.mjs" "c68c8d7f890b4fef2e196290b0152e84cfd0ec8f98dbb44304553816559b907e")

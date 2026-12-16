@@ -66,5 +66,5 @@
                 (js-call assert :strictEqual (get (aref evidence index) :id) (get scenario :id))
                 (js-call assert :deepStrictEqual (globalThis.Uint8Array.from (get (aref evidence index) :bytes)) expected (get scenario :id)))
               (setq index (1+ index))))
-          (finally (when browser (await (js-call browser :close))))))) 600000)
+          (finally (when browser (await (js-call browser :close))))))) 300000)
 )

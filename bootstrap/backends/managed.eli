@@ -31,7 +31,10 @@
   ;; Mutable function instances remain private to their owning Realm.
   (defconst managed-static-images (new globalThis.WeakMap))
   (defconst lowered-memory-runtime-cache (new globalThis.WeakMap))
+  (defconst caller-lowered-runtime-cache (new globalThis.WeakMap))
   (defconst owned-memory-runtime-sources (new globalThis.WeakSet))
+  (defconst runtime-ir-fingerprint
+    (js* "/* @eliscript-js-host-fastpath */ (root) => { let h1 = 2166136261 >>> 0, h2 = 33554467 >>> 0, steps = 0; const stack = [root], keyCache = Object.create(null), strCache = new Map(); const mix = (x) => { h1 = Math.imul(h1 ^ x, 16777619) >>> 0; h2 = Math.imul(h2 ^ (x + 0x9e3779b9), 2246822507) >>> 0; }; const shash = (s) => { let v = strCache.get(s); if (v !== undefined) return v; let h = 2166136261 >>> 0; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619) >>> 0; if (strCache.size < 4096) strCache.set(s, h); return h; }; const khash = (s) => { let v = keyCache[s]; if (v !== undefined) return v; let h = 2166136261 >>> 0; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619) >>> 0; keyCache[s] = h; return h; }; const inline = (v) => { if (v === null) { mix(1); return true; } if (v === undefined) { mix(2); return true; } const t = typeof v; if (t === 'string') { mix(3); mix(shash(v)); return true; } if (t === 'number') { mix(4); if (Number.isNaN(v)) mix(11); else if (Object.is(v, -0)) mix(12); else if (Number.isInteger(v)) mix(v | 0); else mix(shash(String(v))); return true; } if (t === 'boolean') { mix(5); mix(v ? 13 : 14); return true; } return false; }; while (stack.length > 0) { const v = stack.pop(); steps++; if (steps > 6000000) return null; if (inline(v)) continue; const t = typeof v; if (t !== 'object') return null; if (Array.isArray(v)) { mix(6); mix(v.length); for (let i = 0; i < v.length; i++) { const c = v[i]; if (!inline(c)) stack.push(c); } continue; } if (v.kind === undefined && v.filename !== undefined && v.start !== undefined && v.end !== undefined) { mix(20); if (typeof v.filename === 'string') { mix(3); mix(shash(v.filename)); } else mix(30); mix(v.start | 0); mix(v.end | 0); mix(v.line === undefined ? 31 : (v.line | 0)); mix(v.column === undefined ? 31 : (v.column | 0)); mix(v.endLine === undefined ? 31 : (v.endLine | 0)); mix(v.endColumn === undefined ? 31 : (v.endColumn | 0)); continue; } mix(7); let count = 0; for (const k in v) { mix(8); mix(khash(k)); const c = v[k]; if (!inline(c)) stack.push(c); count++; } mix(count); } return (h1.toString(16) + ':' + h2.toString(16)); }"))
   (defvar next-runtime-id 1)
   (defconst runtime-memory-access-ops (new globalThis.Set (js-array
     "load-u8" "load-u16" "load-u32" "load-f64" "load-v64" "load-bits64"
@@ -175,11 +178,26 @@
             (register-lowered-runtime-bodies cached)
             (js-call lowered-memory-runtime-cache :set runtime-program cached))
           (clone-lowered-memory-runtime cached))
-        ;; The public backend accepts caller-owned IR. A frozen root does
-        ;; not guarantee that nested nodes or their source spans are stable.
-        (let ((lowered (lower-memory-program runtime-program)))
-          (register-lowered-runtime-bodies lowered)
-          lowered))))
+        ;; Caller-owned IR remains valid input even when nested constants or
+        ;; source spans are edited in place, so reuse is guarded by a complete
+        ;; structural fingerprint of every reachable value and property name.
+        (if (and (not (nil? runtime-program)) (= (value-type runtime-program) "object"))
+          (let* ((cached (js-call caller-lowered-runtime-cache :get runtime-program))
+                 (proof (funcall runtime-ir-fingerprint runtime-program)))
+            (if (and cached proof (eq proof (get cached :proof)))
+              (clone-lowered-memory-runtime (get cached :lowered))
+              (let ((lowered (lower-memory-program runtime-program))
+                    (after (funcall runtime-ir-fingerprint runtime-program)))
+                (register-lowered-runtime-bodies lowered)
+                (if (and proof after (eq proof after))
+                  (progn
+                    (js-call caller-lowered-runtime-cache :set runtime-program
+                      (js-object :proof after :lowered lowered))
+                    (clone-lowered-memory-runtime lowered))
+                  lowered))))
+          (let ((lowered (lower-memory-program runtime-program)))
+            (register-lowered-runtime-bodies lowered)
+            lowered)))))
   (defun managed-static-image (state)
     (let ((image (js-call managed-static-images :get (get state :runtime))))
       (unless image (managed-fail nil "managed static image is not initialized")) image))

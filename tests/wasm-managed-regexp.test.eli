@@ -350,7 +350,7 @@
                                      path)
                            (js-object :encoding "utf8" :timeout 30000))))
               (js-call assert :equal (get child :status) 0 (get child :stderr))))))))
-    180000)
+    30000)
 
   (test "invalid raw literal grammar and malformed IR are rejected with the original source identity" (async ()
     (let ((raws (js-array "/a\nb/" "/a\rb/" "/a\u2028b/" "/a\u2029b/"))

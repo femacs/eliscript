@@ -72,7 +72,7 @@
   (defconst original-source-sha (js-call (js-call (createHash "sha256") :update
     (readFileSync (resolve root "tests/wasm-managed-wire-test-ground.mjs"))) :digest "hex"))
   (js-call assert :strictEqual original-source-sha
-    "464400fac5fd1da001db6e200dd23e90c283daaa195c24b00763aaa1ce62e856")
+    "98be2541a1f5e46093a9d85a441d68d729c263c321bb64d4f290771f583f4f06")
   (defun functional-settings (settings)
     (let ((selection (wireFixtureRuntimeOptions original-source-sha (get globalThis.process :env) settings)))
       (js-call globalThis.console :error "wire original capacity acceptance"

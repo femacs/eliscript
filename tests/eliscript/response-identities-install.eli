@@ -9,7 +9,7 @@
   (defconst original (Object/assign (js-object) framework))
   (defconst source (readFileSync (resolve root "tests/compiler-response-events-test-ground.mjs")))
   (unless (= (js-call (js-call (createHash "sha256") :update source) :digest "hex")
-             "d336ba1014546c703f098ec199d5edda28607bad6f37d32f2059310ec5ad9b43")
+             "52cc31a5aebb74de7453ffa920c57f8744a932e813d035a41d74732da3498e45")
     (throw (new globalThis.TypeError "the complete original compiler response suite source identity changed")))
   (defvar count 0)
   (defvar restored false)

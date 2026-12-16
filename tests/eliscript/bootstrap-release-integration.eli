@@ -149,10 +149,10 @@
       (let* ((matrix (JSON/parse (await (readFile (resolve root "contracts/compatibility-matrix.json") "utf8"))))
              (workflow (renderCompilerReleaseWorkflow matrix)))
         (js-call (js-array "on:\n  workflow_dispatch:\n" "name: linux-arm64-stage3" "name: macos-stage3"
-                   "ubuntu-24\\.04-arm" "macos-15" "EMACS: elisp" "elisp: \"0\\.0\\.2\""
-                   "SHA256SUMS\\.txt" "test \"\\$\\(elisp --version \\| head -n 1\\)\" = \"elisp 0\\.0\\.2\""
+                   "ubuntu-24\\.04-arm" "macos-15" "EMACS: elisp" "elisp: \"0\\.0\\.4\""
+                   "SHA256SUMS\\.txt" "test \"\\$\\(elisp --version \\| head -n 1\\)\" = \"elisp 0\\.0\\.4\""
                    "make compiler-release-ci" "make compiler-platform-ci" "id: compiler-release"
-                   "exhaustive:" "type: boolean" "default: false" "inputs.exhaustive && 360 \\|\\| 45"
+                   "exhaustive:" "type: boolean" "default: false" "inputs.exhaustive && 360 \\|\\| 90"
                    "Preserve failed compiler diagnostics\n        if: failure\\(\\)" "retention-days: 1"
                    "Install browser engines for final compiler validation\n        if: inputs.exhaustive"
                    "if: \"!cancelled\\(\\) && steps\\.compiler-release\\.outcome != 'skipped'\""

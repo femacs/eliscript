@@ -40,7 +40,7 @@
     },
     "timeoutsMs": {
       "bun install --frozen-lockfile": 300000,
-      "bun run test": 16200000,
+      "bun run test": 1800000,
       "make byte-compile": 300000
     }
   },
