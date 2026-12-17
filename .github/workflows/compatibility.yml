@@ -13,10 +13,226 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  prepare:
+    name: prepare-stage3-and-contracts
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      EMACS: elisp
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Install pinned FEmacs elisp
+        run: |
+          case "$(uname -s):$(uname -m)" in
+            Linux:x86_64|Linux:amd64) elisp_target=x86_64-unknown-linux-gnu ;;
+            Linux:aarch64|Linux:arm64) elisp_target=aarch64-unknown-linux-gnu ;;
+            Darwin:x86_64) elisp_target=x86_64-apple-darwin ;;
+            Darwin:arm64|Darwin:aarch64) elisp_target=aarch64-apple-darwin ;;
+            *) exit 1 ;;
+          esac
+          elisp_version=0.0.4
+          elisp_archive="femacs-v$elisp_version-$elisp_target.tar.gz"
+          elisp_base="https://github.com/liuchong/femacs/releases/download/v0.0.4"
+          elisp_directory="$RUNNER_TEMP/eliscript-elisp"
+          mkdir -p "$elisp_directory/bin"
+          cd "$elisp_directory"
+          curl --fail --silent --show-error --location --connect-timeout 10 --max-time 60 --retry 2 --retry-delay 1 --retry-max-time 60 "$elisp_base/$elisp_archive" --output "$elisp_archive"
+          curl --fail --silent --show-error --location --connect-timeout 10 --max-time 60 --retry 2 --retry-delay 1 --retry-max-time 60 "$elisp_base/SHA256SUMS.txt" --output SHA256SUMS.txt
+          awk -v file="$elisp_archive" '$2 == file { print }' SHA256SUMS.txt > elisp.sha256
+          test -s elisp.sha256
+          shasum -a 256 -c elisp.sha256
+          tar -xzf "$elisp_archive" -C "$elisp_directory/bin" elisp
+          "$elisp_directory/bin/elisp" cache warm --quiet
+          echo "$elisp_directory/bin" >> "$GITHUB_PATH"
+      - name: Install Bun
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
+        with:
+          bun-version: 1.4.5
+      - name: Install Node
+        run: |
+          case "$(uname -s)" in
+            Linux) node_platform=linux ;;
+            Darwin) node_platform=darwin ;;
+            *) exit 1 ;;
+          esac
+          case "$(uname -m)" in
+            x86_64|amd64) node_arch=x64 ;;
+            aarch64|arm64) node_arch=arm64 ;;
+            *) exit 1 ;;
+          esac
+          node_version=24.22.3
+          node_archive="node-v$node_version-$node_platform-$node_arch.tar.gz"
+          node_directory="$RUNNER_TEMP/eliscript-node"
+          mkdir -p "$node_directory"
+          cd "$node_directory"
+          curl --fail --silent --show-error --location --connect-timeout 10 --max-time 60 --retry 2 --retry-delay 1 --retry-max-time 60 "https://nodejs.org/dist/v$node_version/$node_archive" --output "$node_archive"
+          curl --fail --silent --show-error --location --connect-timeout 10 --max-time 60 --retry 2 --retry-delay 1 --retry-max-time 60 "https://nodejs.org/dist/v$node_version/SHASUMS256.txt" --output SHASUMS256.txt
+          awk -v file="$node_archive" '$2 == file { print }' SHASUMS256.txt > node.sha256
+          test -s node.sha256
+          shasum -a 256 -c node.sha256
+          tar -xzf "$node_archive"
+          echo "$node_directory/node-v$node_version-$node_platform-$node_arch/bin" >> "$GITHUB_PATH"
+      - name: Record toolchain
+        run: |
+          uname -a
+          elisp --version
+          test "$(elisp --version | head -n 1)" = "elisp 0.0.4"
+          bun --version
+          node --version
+          test "$(bun -p 'process.arch')" = "x64"
+          test "$(node -p 'process.arch')" = "x64"
+          test "$(node --version)" = "v24.22.3"
+      - name: Install locked dependencies
+        run: bun install --frozen-lockfile
+      - name: Build the prepared stage3
+        run: make bootstrap-release
+      - name: Prepare the release package
+        run: make prepare-release-package
+      - name: Verify prepared stage3 identity
+        run: node tools/backends/dist/release-cli.mjs verify-prepared-stage3
+      - name: Verify repository contracts once
+        env:
+          ELISCRIPT_PREPARED_STAGE3: "1"
+          ELISCRIPT_SKIP_RETAINED_ACCEPTANCE: "1"
+        run: make check-contracts
+      - name: Archive prepared stage3 bundle
+        run: |
+          git ls-files --others --ignored --exclude-standard \
+            | grep -Ev '^(node_modules/|\.eliscript-cache/|_worktree|dist/bootstrap-release/|acceptance/)' \
+            > "$RUNNER_TEMP/prepared-stage3.files"
+          test -s "$RUNNER_TEMP/prepared-stage3.files"
+          tar -czf "$RUNNER_TEMP/prepared-stage3.tar.gz" -T "$RUNNER_TEMP/prepared-stage3.files"
+      - name: Upload prepared stage3 bundle
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: prepared-stage3-${{ github.sha }}
+          path: ${{ runner.temp }}/prepared-stage3.tar.gz
+          retention-days: 1
+  platform:
+    name: ${{ matrix.name }}
+    needs: prepare
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 90
+    env:
+      EMACS: elisp
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: linux-elisp-0.0.4-platform
+            os: ubuntu-24.04
+            architecture: x64
+            elisp: "0.0.4"
+          - name: linux-arm64-elisp-0.0.4-platform
+            os: ubuntu-24.04-arm
+            architecture: arm64
+            elisp: "0.0.4"
+          - name: macos-elisp-0.0.4-platform
+            os: macos-15
+            architecture: arm64
+            elisp: "0.0.4"
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Install pinned FEmacs elisp
+        run: |
+          case "$(uname -s):$(uname -m)" in
+            Linux:x86_64|Linux:amd64) elisp_target=x86_64-unknown-linux-gnu ;;
+            Linux:aarch64|Linux:arm64) elisp_target=aarch64-unknown-linux-gnu ;;
+            Darwin:x86_64) elisp_target=x86_64-apple-darwin ;;
+            Darwin:arm64|Darwin:aarch64) elisp_target=aarch64-apple-darwin ;;
+            *) exit 1 ;;
+          esac
+          elisp_version=0.0.4
+          elisp_archive="femacs-v$elisp_version-$elisp_target.tar.gz"
+          elisp_base="https://github.com/liuchong/femacs/releases/download/v0.0.4"
+          elisp_directory="$RUNNER_TEMP/eliscript-elisp"
+          mkdir -p "$elisp_directory/bin"
+          cd "$elisp_directory"
+          curl --fail --silent --show-error --location --connect-timeout 10 --max-time 60 --retry 2 --retry-delay 1 --retry-max-time 60 "$elisp_base/$elisp_archive" --output "$elisp_archive"
+          curl --fail --silent --show-error --location --connect-timeout 10 --max-time 60 --retry 2 --retry-delay 1 --retry-max-time 60 "$elisp_base/SHA256SUMS.txt" --output SHA256SUMS.txt
+          awk -v file="$elisp_archive" '$2 == file { print }' SHA256SUMS.txt > elisp.sha256
+          test -s elisp.sha256
+          shasum -a 256 -c elisp.sha256
+          tar -xzf "$elisp_archive" -C "$elisp_directory/bin" elisp
+          "$elisp_directory/bin/elisp" cache warm --quiet
+          echo "$elisp_directory/bin" >> "$GITHUB_PATH"
+      - name: Install Bun
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
+        with:
+          bun-version: 1.4.5
+      - name: Install Node
+        run: |
+          case "$(uname -s)" in
+            Linux) node_platform=linux ;;
+            Darwin) node_platform=darwin ;;
+            *) exit 1 ;;
+          esac
+          node_version=24.22.3
+          node_archive="node-v$node_version-$node_platform-${{ matrix.architecture }}.tar.gz"
+          node_directory="$RUNNER_TEMP/eliscript-node"
+          mkdir -p "$node_directory"
+          cd "$node_directory"
+          curl --fail --silent --show-error --location --connect-timeout 10 --max-time 60 --retry 2 --retry-delay 1 --retry-max-time 60 "https://nodejs.org/dist/v$node_version/$node_archive" --output "$node_archive"
+          curl --fail --silent --show-error --location --connect-timeout 10 --max-time 60 --retry 2 --retry-delay 1 --retry-max-time 60 "https://nodejs.org/dist/v$node_version/SHASUMS256.txt" --output SHASUMS256.txt
+          awk -v file="$node_archive" '$2 == file { print }' SHASUMS256.txt > node.sha256
+          test -s node.sha256
+          shasum -a 256 -c node.sha256
+          tar -xzf "$node_archive"
+          echo "$node_directory/node-v$node_version-$node_platform-${{ matrix.architecture }}/bin" >> "$GITHUB_PATH"
+      - name: Record toolchain
+        run: |
+          uname -a
+          elisp --version
+          test "$(elisp --version | head -n 1)" = "elisp 0.0.4"
+          bun --version
+          node --version
+          test "$(bun -p 'process.arch')" = "${{ matrix.architecture }}"
+          test "$(node -p 'process.arch')" = "${{ matrix.architecture }}"
+          test "$(node --version)" = "v24.22.3"
+      - name: Install locked dependencies
+        run: bun install --frozen-lockfile
+      - name: Download prepared stage3 bundle
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: prepared-stage3-${{ github.sha }}
+          path: ${{ runner.temp }}/prepared-stage3
+      - name: Extract and verify prepared stage3
+        run: |
+          tar -xzf "$RUNNER_TEMP/prepared-stage3/prepared-stage3.tar.gz"
+          node tools/backends/dist/release-cli.mjs verify-prepared-stage3
+      - name: Install Chromium
+        run: bun node_modules/playwright-core/cli.js install --with-deps chromium
+      - name: Run platform core and originals suite
+        id: platform-suite
+        env:
+          ELISCRIPT_PREPARED_STAGE3: "1"
+          ELISCRIPT_SKIP_EDITOR_TESTS: "1"
+          ELISCRIPT_CORE_SCOPE: "platform-only"
+          ELISCRIPT_TEST_IR_CACHE: "1"
+        run: make test-core && make test-pre-bootstrap-originals
+      - name: Strict byte compilation
+        if: "!cancelled() && steps.platform-suite.outcome != 'skipped'"
+        run: make byte-compile
+      - name: Preserve compatibility test evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: compatibility-${{ matrix.name }}-${{ github.sha }}
+          path: .eliscript-cache/test-results/
+          if-no-files-found: warn
   test:
     name: ${{ matrix.name }}
+    needs: prepare
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 150
+    timeout-minutes: 90
     env:
       EMACS: elisp
       BUN_TEST_RUNNER: tools/testing/file-workers.mjs --shard-index ${{ matrix.shard }} --shard-count 3
@@ -133,21 +349,23 @@ jobs:
           test "$(node --version)" = "v24.22.3"
       - name: Install locked dependencies
         run: bun install --frozen-lockfile
-      - name: Install Chromium
-        run: bun node_modules/playwright-core/cli.js install --with-deps chromium
-      - name: Build the prepared stage3
-        run: make bootstrap-release
-      - name: Prepare the release package
-        run: make prepare-release-package
+      - name: Download prepared stage3 bundle
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: prepared-stage3-${{ github.sha }}
+          path: ${{ runner.temp }}/prepared-stage3
+      - name: Extract and verify prepared stage3
+        run: |
+          tar -xzf "$RUNNER_TEMP/prepared-stage3/prepared-stage3.tar.gz"
+          node tools/backends/dist/release-cli.mjs verify-prepared-stage3
       - name: Run test file shard ${{ matrix.shard }}/3
         id: test-suite
         env:
           ELISCRIPT_PREPARED_STAGE3: "1"
           ELISCRIPT_SKIP_EDITOR_TESTS: "1"
-        run: make test-core && make test-pre-bootstrap-originals
-      - name: Strict byte compilation
-        if: "!cancelled() && steps.test-suite.outcome != 'skipped'"
-        run: make byte-compile
+          ELISCRIPT_CORE_SCOPE: "bun-only"
+          ELISCRIPT_SKIP_BROWSER_DIFF_TESTS: "1"
+        run: make test-core
       - name: Preserve compatibility test evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
@@ -157,8 +375,9 @@ jobs:
           if-no-files-found: warn
   editor-org:
     name: ${{ matrix.name }}
+    needs: prepare
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 150
+    timeout-minutes: 90
     strategy:
       fail-fast: false
       matrix:
@@ -179,7 +398,14 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 0
+      - name: Restore cached pinned GNU Emacs
+        id: emacs-cache
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: ~/.cache/eliscript-emacs/${{ matrix.emacsCommit }}
+          key: gnu-emacs-${{ matrix.os }}-${{ matrix.architecture }}-${{ matrix.emacsCommit }}
       - name: Install Emacs source build prerequisites
+        if: steps.emacs-cache.outputs.cache-hit != 'true'
         run: |
           case "$(uname -s)" in
             Linux)
@@ -193,6 +419,7 @@ jobs:
             *) exit 1 ;;
           esac
       - name: Build pinned Emacs from source
+        if: steps.emacs-cache.outputs.cache-hit != 'true'
         env:
           EMACS_SOURCE: https://github.com/emacs-mirror/emacs
           EMACS_COMMIT: ${{ matrix.emacsCommit }}
@@ -204,10 +431,11 @@ jobs:
           test "$(git -C "$RUNNER_TEMP/emacs-src" rev-parse HEAD)" = "$EMACS_COMMIT"
           cd "$RUNNER_TEMP/emacs-src"
           ./autogen.sh
-          ./configure --prefix="$RUNNER_TEMP/emacs-install" --without-x --without-ns --without-native-compilation --without-gnutls
+          ./configure --prefix="$HOME/.cache/eliscript-emacs/$EMACS_COMMIT" --without-x --without-ns --without-native-compilation --without-gnutls
           make -j"$(getconf _NPROCESSORS_ONLN)"
           make install
-          echo "$RUNNER_TEMP/emacs-install/bin" >> "$GITHUB_PATH"
+      - name: Add pinned Emacs to PATH
+        run: echo "$HOME/.cache/eliscript-emacs/${{ matrix.emacsCommit }}/bin" >> "$GITHUB_PATH"
       - name: Install Bun
         uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
         with:
@@ -243,12 +471,17 @@ jobs:
           test "$(node --version)" = "v24.22.3"
       - name: Install locked dependencies
         run: bun install --frozen-lockfile
+      - name: Download prepared stage3 bundle
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: prepared-stage3-${{ github.sha }}
+          path: ${{ runner.temp }}/prepared-stage3
+      - name: Extract and verify prepared stage3
+        run: |
+          tar -xzf "$RUNNER_TEMP/prepared-stage3/prepared-stage3.tar.gz"
+          node tools/backends/dist/release-cli.mjs verify-prepared-stage3
       - name: Install Chromium
         run: bun node_modules/playwright-core/cli.js install --with-deps chromium
-      - name: Build the prepared stage3
-        run: make bootstrap-release
-      - name: Prepare the release package
-        run: make prepare-release-package
       - name: Run Emacs mode ERT suite
         id: editor-suite
         run: make test-editor

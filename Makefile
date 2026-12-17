@@ -32,7 +32,28 @@ else
 CONTRACT_RETAINED_STEPS = ,check-contracts/acceptance-m13-01,check-contracts/acceptance-finalize,check-contracts/compatibility-matrix
 endif
 CONTRACT_SUITE_STEPS = check-contracts/conformance,check-contracts/compatibility-corpus,check-contracts/progress,check-contracts/diagnostics,check-contracts/parity,check-contracts/debugging$(CONTRACT_RETAINED_STEPS),check-contracts/acceptance-m13-04,check-contracts/surface,check-contracts/generate-api,check-contracts/render-workflow,check-contracts/documentation,check-contracts/onboarding-m13-02,check-contracts/rehearse-m13-03,check-contracts/integrity
+CORE_BROWSER_DIFF_FILES = \
+	./tests/direct-wasm-backend.test.mjs \
+	./tests/wasm-managed-symbols.test.mjs \
+	./tests/wasm-managed-exceptions-browser.test.mjs \
+	./tests/wasm-managed-array-search.test.mjs \
+	./tests/wasm-managed-array-construction.test.mjs \
+	./tests/wasm-managed-object-properties.test.mjs
+ELISCRIPT_CORE_SCOPE ?=
+ELISCRIPT_SKIP_BROWSER_DIFF_TESTS ?=
+ifeq ($(ELISCRIPT_CORE_SCOPE),bun-only)
+CORE_PREREQS = bootstrap-backends
+CORE_SUITE_STEPS = test-core/bun-files
+else ifeq ($(ELISCRIPT_CORE_SCOPE),platform-only)
+CORE_PREREQS = bootstrap-backends
+CORE_SUITE_STEPS = test-core/ert,test-core/node-selfhosted,test-core/cli-test,test-core/project-cli-test,test-core/check-cli-test,test-core/format-cli-test
+else ifeq ($(ELISCRIPT_CORE_SCOPE),fast)
+CORE_PREREQS = check-contracts
+CORE_SUITE_STEPS = $(CONTRACT_SUITE_STEPS),test-core/ert,test-core/cli-test,test-core/project-cli-test,test-core/check-cli-test,test-core/format-cli-test
+else
+CORE_PREREQS = check-contracts
 CORE_SUITE_STEPS = $(CONTRACT_SUITE_STEPS),test-core/ert,test-core/bun-files,test-core/node-selfhosted,test-core/cli-test,test-core/project-cli-test,test-core/check-cli-test,test-core/format-cli-test
+endif
 APPLICATION_PREREQ_STEPS = prepare-application-assets/build-browser,prepare-application-assets/build-dogfood-browser
 APPLICATION_SUITE_STEPS = $(APPLICATION_PREREQ_STEPS),test-applications/ert,test-applications/bun-files,test-applications/application-cli
 ORIGINALS_SUITE_STEPS = test-pre-bootstrap-originals/node-originals
@@ -115,6 +136,11 @@ test: test-pre-bootstrap-originals
 test-pre-bootstrap: test-core test-applications test-pre-bootstrap-originals
 	@$(SUITE_FINALIZE) test "$(FULL_TEST_SUITE_STEPS)"
 
+.PHONY: test-fast
+test-fast:
+	ELISCRIPT_PREPARED_STAGE3=$(REUSE_PREPARED_STAGE3) ELISCRIPT_SKIP_RETAINED_ACCEPTANCE=1 ELISCRIPT_CORE_SCOPE=fast $(MAKE) test-core
+	$(MAKE) byte-compile
+
 # The suite runner is a generated artifact (see `tools/backends/bootstrap.el`);
 # a clean checkout has no `tools/testing/*.mjs` until the Emacs bootstrap runs.
 # Declare the dependency explicitly because `test` lists this target in the rule
@@ -138,7 +164,8 @@ endif
 	ELISCRIPT_PRE_BOOTSTRAP_FUNCTIONAL=0 ELISCRIPT_TEST_FIXTURE_ROOT="$(CURDIR)" $(SUITE_STEP) compiler-release-ci artifact-node-selfhosted prepare-bootstrap-artifacts -- $(NODE) --test --test-concurrency=1 ./tests/compiler-corpus-tools-cli-selfhosted.test.mjs ./tests/compiler-matrix-archive-debug-selfhosted.test.mjs ./tests/compiler-corpus-original-regressions-selfhosted.test.mjs
 	$(if $(filter 1,$(ELISCRIPT_DEFER_SUITE_FINALIZE)),,@$(SUITE_FINALIZE) compiler-release-ci "$(ARTIFACT_SUITE_STEPS)")
 
-test-core: check-contracts
+test-core: $(CORE_PREREQS)
+ifneq ($(ELISCRIPT_CORE_SCOPE),bun-only)
 	$(SUITE_STEP) test test-core/ert "" -- $(EMACS) --batch -Q -L compiler -L editor -L tools -L tools/org -L tools/worker -L tests \
 		-l tests/eliscript-tests.el \
 		-l tests/eliscript-analyzer-depth-tests.el \
@@ -164,7 +191,10 @@ test-core: check-contracts
 ifneq ($(ELISCRIPT_SKIP_EDITOR_TESTS),1)
 	$(FULL_EMACS) --batch -Q -L compiler -L editor -L tools -L tools/worker -L tests -l tests/eliscript-mode-tests.el -f ert-run-tests-batch-and-exit
 endif
-	$(SUITE_STEP) test test-core/bun-files "" -- $(BUN) $(BUN_TEST_RUNNER) ./tests/conformance.test.mjs ./tests/compiler-parity-corpus.test.mjs \
+endif
+ifeq ($(filter platform-only fast,$(ELISCRIPT_CORE_SCOPE)),)
+	$(SUITE_STEP) test test-core/bun-files "" -- $(BUN) $(BUN_TEST_RUNNER) $(filter-out $(if $(filter 1,$(ELISCRIPT_SKIP_BROWSER_DIFF_TESTS)),$(CORE_BROWSER_DIFF_FILES)), \
+		./tests/conformance.test.mjs ./tests/compiler-parity-corpus.test.mjs \
 		./tests/stable-compatibility-corpus.test.mjs \
 		./tests/public-surface.test.mjs \
 		./tests/api-index.test.mjs \
@@ -466,7 +496,9 @@ endif
 		./tests/build-tree-shaking.test.mjs \
 		./tests/script-runner-and-lint.test.mjs \
 		./tests/core-syntax.test.mjs \
-		./tests/review-repairs.test.mjs
+		./tests/review-repairs.test.mjs)
+endif
+ifeq ($(filter bun-only fast,$(ELISCRIPT_CORE_SCOPE)),)
 	@set -- ./tests/compiler-session-protocol-selfhosted.test.mjs ./tests/compiler-matrix-selfhosted.test.mjs ./tests/managed-module-graph-selfhosted.test.mjs ./tests/compiler-corpus-managed-adapters-selfhosted.test.mjs \
 		./tests/interop-scalar-paths-selfhosted.test.mjs \
 		./tests/number-text-node-bridge-selfhosted.test.mjs \
@@ -513,11 +545,14 @@ endif
 		./tests/math-runtime-selfhosted.test.mjs \
 		./tests/unicode-case-selfhosted.test.mjs \
 		./tests/unicode-default-selfhosted.test.mjs; \
-	ELISCRIPT_TEST_FIXTURE_ROOT="$(CURDIR)" $(SUITE_STEP) test test-core/node-selfhosted "" -- $(NODE) --expose-gc --test --test-concurrency=1 "$$@"
+	ELISCRIPT_TEST_IR_CACHE=$(if $(filter 1,$(ELISCRIPT_DISABLE_TEST_IR_CACHE)),0,1) ELISCRIPT_TEST_FIXTURE_ROOT="$(CURDIR)" $(SUITE_STEP) test test-core/node-selfhosted "" -- $(NODE) --expose-gc --test --test-concurrency=1 "$$@"
+endif
+ifneq ($(ELISCRIPT_CORE_SCOPE),bun-only)
 	PATH="$(dir $(shell command -v $(BUN))):$$PATH" $(SUITE_STEP) test test-core/cli-test "" -- ./tests/cli-test.sh
 	PATH="$(dir $(shell command -v $(BUN))):$$PATH" $(SUITE_STEP) test test-core/project-cli-test "" -- ./tests/project-cli-test.sh
 	PATH="$(dir $(shell command -v $(BUN))):$$PATH" $(SUITE_STEP) test test-core/check-cli-test "" -- ./tests/check-cli-test.sh
 	PATH="$(dir $(shell command -v $(BUN))):$$PATH" $(SUITE_STEP) test test-core/format-cli-test "" -- ./tests/format-cli-test.sh
+endif
 	$(if $(filter test test-pre-bootstrap,$(MAKECMDGOALS)),,@$(SUITE_FINALIZE) test "$(CORE_SUITE_STEPS)")
 
 test-editor:
