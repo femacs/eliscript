@@ -55,17 +55,17 @@
 
   (defun bench (iterations function)
     ;; Fixed tiny samples mostly measured JIT tiering and timer resolution.
-    ;; Both drivers warm for 50ms, calibrate, then take three >=100ms samples.
+    ;; Both drivers warm for 150ms, calibrate, then take three >=400ms samples.
     ;; Original iteration counts are the minimum batch size, never reduced.
     (let ((warmup 0) (samples (js-array)) (sample 0) (calibration nil))
-      (while (< warmup 50)
+      (while (< warmup 150)
         (setq warmup (+ warmup (timed-batch iterations function))))
       (setq calibration (calibrate-batch iterations function))
       (setq iterations (get calibration :iterationsPerBatch))
       (while (< sample 3)
         (js-call globalThis.Bun :gc t)
         (let ((elapsed 0) (calls 0))
-          (while (< elapsed 100)
+          (while (< elapsed 400)
             (setq elapsed (+ elapsed (timed-batch iterations function)))
             (setq calls (+ calls iterations)))
           (js-call samples :push (/ elapsed calls)))

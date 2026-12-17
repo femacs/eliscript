@@ -222,6 +222,8 @@ jobs:
             '
             gh release view "v$VERSION" --json body --jq '.body // ""' | grep -q "## 测试与四维性能基准摘要"
           else
+            git fetch --no-tags origin "$GITHUB_SHA"
+            git checkout "$GITHUB_SHA" -- tools/performance/version-comparison-runner.eli
             make bootstrap-release
             make prepare-release-package
             gh release view "v$VERSION" --json body --jq '.body // ""' > existing-release-notes.md
