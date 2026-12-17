@@ -195,7 +195,14 @@ jobs:
             bun tools/ci/check-release-ready.mjs
           fi
           bun test tests/version-comparison-benchmark.test.mjs
+          has_attached_benchmark=false
           if [ "$ALLOW_LOCAL_VERIFIED_GATE" = "true" ]; then
+            if gh release view "v$VERSION" --json assets --jq '.assets[].name' \
+              | grep -qx "eliscript-$VERSION-benchmark-report.json"; then
+              has_attached_benchmark=true
+            fi
+          fi
+          if [ "$has_attached_benchmark" = "true" ]; then
             mkdir -p dist/release-report
             gh release download "v$VERSION" \
               --pattern "eliscript-$VERSION-benchmark-report.json" \
