@@ -40,7 +40,7 @@ permissions:
 
 jobs:
   release:
-    runs-on: ubuntu-latest
+    runs-on: macos-15
     timeout-minutes: 90
     env:
       EMACS: elisp
@@ -94,7 +94,7 @@ jobs:
             echo "::error::the release carries version $packed, not $VERSION"
             exit 1
           fi
-          sha256sum "eliscript-$VERSION.tgz"
+          shasum -a 256 "eliscript-$VERSION.tgz"
           cp "eliscript-$VERSION.tgz" "$RUNNER_TEMP/eliscript-$VERSION.tgz"
 
       - name: Install pinned FEmacs elisp
@@ -236,7 +236,7 @@ jobs:
               --notes-file dist/release-report/release-notes-merged.md
           fi
           cp "$RUNNER_TEMP/eliscript-$VERSION.tgz" "eliscript-$VERSION.tgz"
-          sha256sum "eliscript-$VERSION.tgz"
+          shasum -a 256 "eliscript-$VERSION.tgz"
       # The default path. The package waits in the registry's staging area and
       # a maintainer approves it, so an accidental dispatch publishes nothing.
       - name: Stage the release for review
