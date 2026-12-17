@@ -19,22 +19,22 @@
   },
   "memory": {
     "unit": "KiB",
-    "sampleCount": 32723,
+    "sampleCount": 32733,
     "emacs": {
-      "baseline": 32688,
-      "peak": 1005888,
-      "delta": 973200,
-      "peakMiB": 982.3125
+      "baseline": 32768,
+      "peak": 1101904,
+      "delta": 1069136,
+      "peakMiB": 1076.078125
     },
     "worker": {
-      "baseline": 30096,
-      "peak": 729520,
-      "delta": 699424,
-      "peakMiB": 712.421875
+      "baseline": 31936,
+      "peak": 704928,
+      "delta": 672992,
+      "peakMiB": 688.40625
     },
-    "combinedPeak": 1735408,
-    "combinedPeakMiB": 1694.734375,
-    "sumOfProcessPeaks": 1735408
+    "combinedPeak": 1679680,
+    "combinedPeakMiB": 1640.3125,
+    "sumOfProcessPeaks": 1806832
   },
   "budgetsMiB": {
     "emacsPeak": 2048,
@@ -42,19 +42,19 @@
     "combinedPeak": 2560
   },
   "timingsMs": {
-    "datasetConstruction": 48.68507385253906,
-    "sourceHash": 995.4907894134521,
-    "roundTrip": 14262.70604133606,
-    "resultHash": 2264.5928859710693,
+    "datasetConstruction": 38.5439395904541,
+    "sourceHash": 978.7328243255615,
+    "roundTrip": 13889.847993850708,
+    "resultHash": 1266.8938636779785,
     "worker": {
-      "moduleLoadMs": 25.330458000000363,
+      "moduleLoadMs": 17.590124999999716,
       "moduleCacheHit": false,
-      "moduleDigest": "(1797454580655973060 . 1000000000):917:3646345:16777227",
+      "moduleDigest": "(1797473988785637157 . 1000000000):917:3647155:16777227",
       "sourceMapLoaded": true,
       "sourceMapCount": 1,
-      "executionMs": 105.84004099999947,
-      "serializationMs": 5793.617749999999,
-      "workerMs": 13339.984958000001,
+      "executionMs": 107.06025000000045,
+      "serializationMs": 6170.153625000001,
+      "workerMs": 13158.997334,
       "valueStream": {
         "framing": "eliscript-value-chunks",
         "argumentChunks": 32768,
@@ -64,7 +64,7 @@
         "maxTextPartUnits": 8192
       }
     },
-    "total": 17613.10315132141
+    "total": 16211.933135986328
   },
   "host": {
     "systemType": "darwin",
@@ -171,8 +171,8 @@
     "preparedCompiler": {
       "format": "eliscript-prepared-stage3",
       "fixedPointFileCount": 355,
-      "sourceSha256": "ce253416171ff6e5bb3c764ed811512c84c9e17f37cb3f91e80c3178684d9b4e",
-      "productSha256": "886fb01a3735727f14b016cc1bc0e03d8bce8b9d593a5c44037413a3cd9c50f5"
+      "sourceSha256": "6c8b522f9281bbde276e29a5a59baf0d740ba1dc76393a8970770158824f0870",
+      "productSha256": "3763669bee67973b5f05b585208b343faf96109233559d5a334ac2509d38a7f1"
     }
   },
   "error": null
