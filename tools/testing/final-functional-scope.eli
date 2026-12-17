@@ -349,12 +349,7 @@
                        (file (get plan :file))
                        (heavy (or (= kind "sequence") (= kind "mixed") (isHeavyParallelTestFile file)))
                        (small-host-exclusive (and (<= (get parallel-config :maxWorkers) 2)
-                                                  (js-call (js-array "compiler-package-session.test.mjs"
-                                                                     "reader-program-fuzz-acceptance-selfhosted.test.mjs"
-                                                                     "wasm-managed-sequence-data.test.mjs"
-                                                                     "wasm-managed-regexp.test.mjs"
-                                                                     "wasm-managed-project-linking.test.mjs")
-                                                           :includes (basename file))))
+                                                  heavy))
                        (exclusive (or small-host-exclusive
                                       (isParallelExclusiveTestFile file (get parallel-config :maxWorkers))))
                        (wire-call-sharded (and shard (wireCallProfile environment) (= (basename file) (basename wire-runtime-file))))

@@ -156,7 +156,14 @@
     "wasm-managed-str.test.mjs"
     "wasm-managed-regexp.test.mjs"
     "wasm-managed-exceptions.test.mjs"
-    "wasm-managed-callables.test.mjs")))
+    "wasm-managed-callables.test.mjs"
+    "compiler-artifact-archive-selfhosted.test.mjs"
+    "compiler-ir-session-ingress.test.mjs"
+    "wasm-binary-chunks.test.mjs"
+    "wasm-managed-symbols.test.mjs"
+    "wasm-managed-array-construction.test.mjs"
+    "persistent-set.test.mjs"
+    "persistent-map.test.mjs")))
 
   (defun isHeavyParallelTestFile (file)
     (js-call heavy-parallel-files :has (basename file)))
