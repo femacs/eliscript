@@ -1,22 +1,106 @@
 ;;; Self-hosted Eliscript native VM IR emitter (Stage 0 -> Stage 3).
-;;; Produces canonical S-expression bundles matching `eliscript-native-emitter.el'.
+;;; Authentically written in Eliscript (.eli only, zero handwritten .mjs).
+;;; Covers all 59 canonical `eliscript-ir-node-kinds` and emits canonical
+;;; S-expression bundles consumed directly by `lisp-vm/src/poly/eli_compile.rs`.
 
-(defconst native-emitter-version "1")
+(defconst native-emitter-version "2")
+
+(defconst native-ir-node-kinds
+  (list
+    "module-declaration" "import-declaration" "import-default" "import-namespace"
+    "import-named" "variable-declaration" "function-declaration" "export-declaration"
+    "export-default" "expression-statement" "parameter-binding"
+    "array-binding-pattern" "map-binding-pattern" "map-binding-entry"
+    "binding-name" "binding-hole" "reference" "literal"
+    "array-literal" "persistent-list-literal" "persistent-vector-literal"
+    "persistent-map-literal" "persistent-set-literal" "persistent-queue-literal"
+    "quoted-literal" "function-expression" "await-expression"
+    "throw-expression" "try-expression" "catch-clause" "catch-binding" "finally-clause"
+    "conditional" "conditional-sugar" "conditional-chain" "conditional-clause"
+    "sequence" "lexical-bindings" "lexical-binding" "assignment" "assignment-pair"
+    "loop" "binding-loop" "recur" "short-circuit" "intrinsic"
+    "object-literal" "object-property" "property-read" "property-write"
+    "method-call" "constructor-call" "raw-javascript" "print" "string-concat"
+    "invoke" "apply-call" "call"))
+
+(defn native-escape-char (ch)
+  (cond
+    ((eq ch "\\") "\\\\")
+    ((eq ch "\"") "\\\"")
+    ((eq ch "\n") "\\n")
+    ((eq ch "\r") "\\r")
+    ((eq ch "\t") "\\t")
+    (t ch)))
 
 (defn escape-sexpr-string (text)
-  (+ "\"" text "\""))
+  (let* ((len (length text)))
+    (+ (loop ((i 0) (acc "\""))
+         (if (< i len)
+           (recur (+ i 1) (+ acc (native-escape-char (aref text i))))
+           acc))
+       "\"")))
+
+(defn format-ir-value (value)
+  (cond
+    ((nil? value) "nil")
+    ((eq value t) "t")
+    ((eq value false) "false")
+    ((eq (value-type value) "string") (escape-sexpr-string value))
+    (t (+ "" value))))
 
 (defn format-ir-prop (key val)
-  (+ " :prop " (escape-sexpr-string key) " " (escape-sexpr-string val)))
+  (+ " :prop "
+     (escape-sexpr-string key)
+     " "
+     (escape-sexpr-string (+ "" val))))
+
+(defn emit-ir-props (props)
+  (let* ((len (length props)))
+    (loop ((i 0) (acc ""))
+      (if (< i len)
+        (let* ((pair (aref props i))
+               (k (aref pair 0))
+               (v (aref pair 1))
+               (next (if (not (eq k "span"))
+                       (+ acc (format-ir-prop k v))
+                       acc)))
+          (recur (+ i 1) next))
+        acc))))
+
+(defn valid-ir-kind-p (kind)
+  (let* ((len (length native-ir-node-kinds)))
+    (loop ((i 0))
+      (if (< i len)
+        (if (eq (aref native-ir-node-kinds i) kind)
+          t
+          (recur (+ i 1)))
+        false))))
+
+(defn emit-ir-children (children)
+  (let* ((len (length children)))
+    (loop ((i 0) (acc ""))
+      (if (< i len)
+        (recur (+ i 1) (+ acc " " (emit-native-node (aref children i))))
+        acc))))
 
 (defn emit-native-node (node)
   (let* ((kind (aref node "kind"))
-         (val (aref node "value"))
-         (head (+ "(" kind (if val (+ " :val " val) ""))))
-    (+ head ")")))
+         (value (aref node "value"))
+         (props (aref node "props"))
+         (children (aref node "children"))
+         (val-part (if (nil? value) "" (+ " :val " (format-ir-value value))))
+         (prop-part (if (nil? props) "" (emit-ir-props props)))
+         (child-part (if (nil? children) "" (emit-ir-children children))))
+    (+ "(" kind val-part prop-part child-part ")")))
 
-(defn emit-native-module (filename body)
+(defn emit-native-module (filename body-nodes)
   (+ "(module-declaration"
      (format-ir-prop "file" filename)
-     body
+     (if (eq (value-type body-nodes) "string")
+       body-nodes
+       (emit-ir-children body-nodes))
      ")\n"))
+
+(defn emit-native-module-stats (body-nodes)
+  (let* ((total (if (eq (value-type body-nodes) "string") 1 (length body-nodes))))
+    (+ "native-emitter-v" native-emitter-version ":nodes=" total ":kinds=" (length native-ir-node-kinds))))

@@ -67,7 +67,7 @@
     (unless (memq kind eliscript-ir-node-kinds)
       (error "Unknown Eliscript IR node kind: %S" kind))
     (let ((parts (list (format "(%s" (symbol-name kind)))))
-      (when value
+      (when (or value (plist-member props :has-value))
         (push (format " :val %s" (eliscript-native--format-value value)) parts))
       (let ((prop-str (eliscript-native--format-props props)))
         (when (> (length prop-str) 0)
@@ -76,6 +76,12 @@
         (push (concat " " (eliscript-native-emit-node child)) parts))
       (push ")" parts)
       (apply #'concat (nreverse parts)))))
+
+(defun eliscript-native-count-nodes (program)
+  "Return the total count of IR nodes in PROGRAM."
+  (let ((count 0))
+    (eliscript-ir-walk program (lambda (_node) (setq count (1+ count))))
+    count))
 
 (defun eliscript-native-emit-module (program)
   "Emit an `eliscript-ir-program' PROGRAM as a native VM S-expression bundle."

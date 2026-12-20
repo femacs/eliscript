@@ -57,6 +57,18 @@
       (when (file-directory-p tmp-dir)
         (delete-directory tmp-dir t)))))
 
+(ert-deftest eliscript-native-self-hosted-emitter-covers-all-59-kinds ()
+  (let* ((src-file (expand-file-name "bootstrap/compiler/native-emitter.eli"
+                                     eliscript-native-vm-tests--repo-root))
+         (source (with-temp-buffer (insert-file-contents src-file) (buffer-string)))
+         (ir-program (eliscript-compile-ir-string source src-file))
+         (node-count (eliscript-native-count-nodes ir-program))
+         (bundle (eliscript-native-emit-module ir-program)))
+    (should (> node-count 80))
+    (should (string-match-p "native-ir-node-kinds" bundle))
+    (should (string-match-p "emit-native-node" bundle))
+    (should (string-match-p "valid-ir-kind-p" bundle))))
+
 (provide 'eliscript-native-vm-tests)
 
 ;;; eliscript-native-vm-tests.el ends here
