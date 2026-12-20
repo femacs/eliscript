@@ -250,6 +250,25 @@ an external `sourceMappingURL' comment.  Return an `eliscript-emission'."
     emission))
 
 (require 'eliscript-evaluation)
+(require 'eliscript-native-emitter)
+(require 'eliscript-native-runtime)
+
+(defun eliscript-compile-native-string (source &optional filename)
+  "Compile Eliscript SOURCE from FILENAME to a native VM S-expression bundle."
+  (eliscript-native-emit-module
+   (eliscript-compile-ir-string source filename)))
+
+(defun eliscript-compile-native-file (input-file &optional output-file)
+  "Compile INPUT-FILE to a native VM bundle and optionally write OUTPUT-FILE."
+  (let* ((input-path (expand-file-name input-file))
+         (source (with-temp-buffer
+                   (insert-file-contents input-path)
+                   (buffer-string)))
+         (bundle (eliscript-compile-native-string source input-path)))
+    (when output-file
+      (eliscript--validate-file-output-paths input-path (list output-file))
+      (eliscript--write-file-content output-file bundle))
+    bundle))
 
 (provide 'eliscript)
 

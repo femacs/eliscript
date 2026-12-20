@@ -1,0 +1,22 @@
+;;; Self-hosted Eliscript native VM IR emitter (Stage 0 -> Stage 3).
+;;; Produces canonical S-expression bundles matching `eliscript-native-emitter.el'.
+
+(defconst native-emitter-version "1")
+
+(defn escape-sexpr-string (text)
+  (+ "\"" text "\""))
+
+(defn format-ir-prop (key val)
+  (+ " :prop " (escape-sexpr-string key) " " (escape-sexpr-string val)))
+
+(defn emit-native-node (node)
+  (let* ((kind (aref node "kind"))
+         (val (aref node "value"))
+         (head (+ "(" kind (if val (+ " :val " val) ""))))
+    (+ head ")")))
+
+(defn emit-native-module (filename body)
+  (+ "(module-declaration"
+     (format-ir-prop "file" filename)
+     body
+     ")\n"))

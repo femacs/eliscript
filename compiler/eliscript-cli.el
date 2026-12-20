@@ -192,7 +192,23 @@ values share the same compiled replacement.  No library file is written."
 (defun eliscript-cli-main (arguments)
   "Compile according to command-line ARGUMENTS."
   (let ((requested-format
-         (eliscript-cli--requested-diagnostic-format arguments)))
+         (eliscript-cli--requested-diagnostic-format arguments))
+        (native-target nil)
+        (filtered nil))
+    (let ((cursor arguments))
+      (while cursor
+        (let ((arg (pop cursor)))
+          (cond
+           ((equal arg "--target")
+            (let ((tgt (pop cursor)))
+              (if (equal tgt "native")
+                  (setq native-target t)
+                (push arg filtered)
+                (when tgt (push tgt filtered)))))
+           ((equal arg "--target=native")
+            (setq native-target t))
+           (t (push arg filtered))))))
+    (setq arguments (nreverse filtered))
     (condition-case error-data
         (pcase-let ((`(,input ,output ,source-map ,portable-entries
                               ,diagnostic-format ,batch-manifest)
@@ -203,18 +219,24 @@ values share the same compiled replacement.  No library file is written."
             (progn
               (when (eliscript-cli--large-readable-input-p input)
                 (eliscript-cli--byte-compile-loaded-compiler))
-              (if source-map
-                  (if portable-entries
-                      (eliscript-compile-portable-file-with-source-map
-                       input portable-entries output)
-                    (eliscript-compile-file-with-source-map input output))
+              (cond
+               (native-target
+                (let ((generated (eliscript-compile-native-file input output)))
+                  (unless output
+                    (princ generated))))
+               (source-map
+                (if portable-entries
+                    (eliscript-compile-portable-file-with-source-map
+                     input portable-entries output)
+                  (eliscript-compile-file-with-source-map input output)))
+               (t
                 (let ((generated
                        (if portable-entries
                            (eliscript-compile-portable-file
                             input portable-entries output)
                          (eliscript-compile-file input output))))
                   (unless output
-                    (princ generated)))))))
+                    (princ generated))))))))
       (error
        (if (equal requested-format "json")
            (message

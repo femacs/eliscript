@@ -26,7 +26,8 @@
     "tests/eliscript-worker-tests.el"
     "tests/bootstrap-tests.el"
     "tests/eliscript-clean-tests.el"
-    "tests/eliscript-syntax-tests.el")
+    "tests/eliscript-syntax-tests.el"
+    "tests/eliscript-native-vm-tests.el")
   "Core non-Org ERT test files checked under strict byte compilation.")
 
 (defconst eliscript-strict-byte-compile--org-tests
