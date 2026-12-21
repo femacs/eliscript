@@ -87,11 +87,18 @@ Returns an alist containing `:stage0'..`:stage3' hashes and `:deterministic'."
          (h0 (eliscript-native-bootstrap--sha256 stage0-payload))
          (h1 (eliscript-native-bootstrap--sha256 stage1-payload))
          (h2 (eliscript-native-bootstrap--sha256 stage2-payload))
-         (h3 (eliscript-native-bootstrap--sha256 stage3-payload)))
+         (h3 (eliscript-native-bootstrap--sha256 stage3-payload))
+         (vm-executed (when (fboundp 'poly-eval-eli-ir)
+                        (poly-eval-eli-ir stage0-payload)
+                        (poly-eval-eli-ir stage1-payload)
+                        (poly-eval-eli-ir stage2-payload)
+                        (poly-eval-eli-ir stage3-payload)
+                        t)))
     (list (cons :stage0 h0)
           (cons :stage1 h1)
           (cons :stage2 h2)
           (cons :stage3 h3)
+          (cons :vm-executed vm-executed)
           (cons :deterministic (string-equal h2 h3)))))
 
 (when (and noninteractive
@@ -106,8 +113,10 @@ Returns an alist containing `:stage0'..`:stage3' hashes and `:deterministic'."
                        (file-name-directory (or load-file-name buffer-file-name)))))))
     (setq command-line-args-left nil)
     (let ((result (eliscript-native-bootstrap-run repo-root out-dir)))
-      (princ (format "native-bootstrap: deterministic=%s stage2=%s stage3=%s\n"
+      (princ (format "native-bootstrap: deterministic=%s vm_executed=%s stage1=%s stage2=%s stage3=%s\n"
                      (cdr (assoc :deterministic result))
+                     (cdr (assoc :vm-executed result))
+                     (cdr (assoc :stage1 result))
                      (cdr (assoc :stage2 result))
                      (cdr (assoc :stage3 result))))
       (unless (cdr (assoc :deterministic result))
