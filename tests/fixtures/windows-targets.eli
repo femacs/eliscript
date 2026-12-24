@@ -1,0 +1,18 @@
+(module tests.fixtures.windows-targets
+  (import "node:assert/strict" :default assert)
+  (import "node:fs/promises" readFile)
+  (import "./program.mjs" answer)
+  (import "eliscript/tools/backends/managed-runtime.mjs" instantiateManagedRuntime)
+
+  (defasync main ()
+    (js-call assert :strictEqual (answer) 42)
+    (let* ((path (aref (get globalThis.process :argv) 2))
+           (runtime (instantiateManagedRuntime (new globalThis.Uint8Array (await (readFile path))))))
+      (try
+        (js-call assert :strictEqual (js-call runtime :invoke "answer") 42)
+        (finally
+          (js-call runtime :closeModule)
+          (js-call runtime :collect)))
+      (console/log "Installed JavaScript and WASM both returned 42")))
+
+  (main))
