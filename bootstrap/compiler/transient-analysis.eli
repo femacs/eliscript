@@ -12,6 +12,8 @@
   (defconst typeof-value (lambda (value) (js* "typeof value")))
   (defconst runtime-core-pattern
     (new globalThis.RegExp "(^|/)runtime/core/"))
+  (defconst windows-absolute-path-pattern
+    (new globalThis.RegExp "^[A-Za-z]:[/\\\\]"))
 
   (defconst transient-fail
     (lambda (filename span message)
@@ -51,8 +53,12 @@
   (defconst trusted-core-source-p
     (lambda (value)
       (and (= (js* "typeof value") "string")
-        (js-call (js-array "stdlib/data.eli" "stdlib/seq.eli" "stdlib/set.eli" "stdlib/transient.eli")
-          :some (lambda (suffix) (or (= value suffix) (js-call value :endsWith (str "/" suffix))))))))
+        (let ((path (if (or (js-call windows-absolute-path-pattern :test value)
+                            (js-call value :startsWith "\\\\"))
+                        (js-call value :replaceAll "\\" "/")
+                      value)))
+          (js-call (js-array "stdlib/data.eli" "stdlib/seq.eli" "stdlib/set.eli" "stdlib/transient.eli")
+            :some (lambda (suffix) (or (= path suffix) (js-call path :endsWith (str "/" suffix)))))))))
 
   (defun symbol-node-p (node)
     (and node (= (node-kind node) "symbol")))

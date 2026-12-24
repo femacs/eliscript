@@ -48,7 +48,7 @@ jobs:
           $emacs = @(Get-ChildItem $destination -Recurse -File -Filter emacs.exe)
           if ($emacs.Count -ne 1) { throw 'Expected exactly one GNU Emacs executable' }
           $emacs[0].DirectoryName >> $env:GITHUB_PATH
-      - name: Bootstrap and prepare the current package
+      - name: Bootstrap and verify the JavaScript compiler
         run: |
           $PSNativeCommandUseErrorActionPreference = $true
           emacs.exe --version
@@ -58,7 +58,8 @@ jobs:
           emacs.exe --batch -Q -l tools/backends/bootstrap.el
           emacs.exe --batch -Q -l tools/backends/bootstrap.el --stage0 --output dist/bootstrap-release/stage0
           node tools/backends/dist/release-cli.mjs bootstrap --stage0-manifest dist/bootstrap-release/stage0/stage0.json --output dist/bootstrap-release
-          node tools/backends/dist/release-cli.mjs prepare-release-package
+      - name: Prepare the current package
+        run: node tools/backends/dist/release-cli.mjs prepare-release-package
       - name: Install and run generated JavaScript and WASM
         run: |
           $PSNativeCommandUseErrorActionPreference = $true

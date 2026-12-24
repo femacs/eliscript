@@ -62,11 +62,15 @@
   "Return non-nil when FILENAME names an exact trusted core source."
   (and
    (stringp filename)
-   (cl-some
-    (lambda (suffix)
-      (or (string= filename suffix)
-          (string-suffix-p (concat "/" suffix) filename)))
-    eliscript-transient--trusted-core-sources)))
+   (let ((path (if (or (string-match-p "\\`[A-Za-z]:[/\\\\]" filename)
+                       (string-prefix-p "\\\\" filename))
+                   (subst-char-in-string ?\\ ?/ filename)
+                 filename)))
+     (cl-some
+      (lambda (suffix)
+        (or (string= path suffix)
+            (string-suffix-p (concat "/" suffix) path)))
+      eliscript-transient--trusted-core-sources))))
 
 (defun eliscript-transient--declare (scope name &optional operation namespace)
   "Declare NAME in SCOPE with optional OPERATION or NAMESPACE provenance."

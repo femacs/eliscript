@@ -39,6 +39,18 @@ Use NAMESPACE imports and ASYNCHRONOUS function syntax when requested."
        (should (equal (eliscript-diagnostic-code diagnostic) "ELI-A0001"))
        (eliscript-diagnostic-message diagnostic)))))
 
+(ert-deftest eliscript-transient-depth-recognizes-windows-core-source-paths ()
+  (let ((drive-root (format "%c:%c" ?D ?\\))
+        (share-root (make-string 2 ?\\)))
+    (dolist (filename (list "stdlib/data.eli" "work/stdlib/data.eli"
+                            (concat drive-root "work\\stdlib\\data.eli")
+                            (concat share-root "server\\share\\stdlib\\seq.eli")))
+      (should (eliscript-transient--trusted-core-source-p filename)))
+    (dolist (filename (list (concat drive-root "work\\mystdlib\\data.eli")
+                            (concat drive-root "work\\stdlib\\data.eli.bak")
+                            "work\\stdlib\\data.eli"))
+      (should-not (eliscript-transient--trusted-core-source-p filename)))))
+
 (ert-deftest eliscript-transient-depth-skips-only-absent-canonical-provenance ()
   (let ((max-lisp-eval-depth 350)
         (visited nil)
