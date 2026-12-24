@@ -36,7 +36,9 @@
 
   (defun session-module-url ()
     (let* ((stack (str (get (new globalThis.Error) :stack)))
-           (file-match (js-call (new globalThis.RegExp "(file:\\/\\/[^\\s):]+\\.mjs):\\d+:\\d+") :exec stack)))
+           ;; The colon in a Windows drive belongs to the file URL. Keep the
+           ;; escaped URL intact so pathToFileURL does not escape it again.
+           (file-match (js-call (new globalThis.RegExp "(file://[^\\r\\n]+?\\.mjs):\\d+:\\d+") :exec stack)))
       (if file-match
         (aref file-match 1)
         (let* ((url-mod (js-call globalThis.process :getBuiltinModule "node:url"))
