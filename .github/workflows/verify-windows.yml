@@ -19,6 +19,8 @@ jobs:
       EMACS: emacs.exe
       ELISCRIPT_JS_RUNTIME: node.exe
     steps:
+      - name: Preserve source bytes for bootstrap identity checks
+        run: git config --global core.autocrlf false
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
           persist-credentials: false
