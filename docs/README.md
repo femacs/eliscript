@@ -27,6 +27,8 @@ produced them.
 
 ## Toolchain And Emacs
 
+- [Windows x64 bootstrap, package installation and JS/WASM results](releasing.md#windows-x64-verification)
+
 - [Compiler architecture](../compiler/README.md)
 - [Emacs mode](../editor/README.md)
 - [Terminal REPL](repl.md)

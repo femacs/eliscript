@@ -23,6 +23,11 @@ The headless wrappers select FEmacs `elisp` first when it is on `PATH`. FEmacs
 `EMACS=emacs` to use GNU Emacs instead. See the
 [seed host notes](releasing.md#seed-hosts).
 
+On Windows x64, the [verified setup](releasing.md#windows-x64-verification)
+uses PowerShell and the installed `eliscript.cmd` launcher. The Windows check
+covers JavaScript and WASM, including file names with spaces and Chinese
+characters. The shell examples below use Unix syntax.
+
 On Ubuntu 24.04, install the host prerequisites and Bun with:
 
 ```sh

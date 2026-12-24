@@ -1177,3 +1177,13 @@ Native Portable Set 的两次交错对照均通过，对应基线为 30.15 秒�
 - 验收源提交 `ad871eec17052c2a011fc9ce6f25639245c873f0`（tree `02f25188584a04885a167f087c431c038cfa9d29`）在 GitHub `macos-26` ARM64（Darwin 25.6.0，Apple M1 Virtual，Bun 1.4.5，Node 24.22.3，GNU Emacs 32.0.50）完成全量核心验收（run `49645658372`）：`make test-core` 5,830.0 秒通过，`make byte-compile` 3.5 秒通过；35/35 准则通过，5/5 证据组完整，阻塞缺陷 0，`operationalSuccess` 与 `acceptancePass` 均为 true。`acceptance/runs/m13-01.json`、`acceptance/runs/m13-01.md` 与据此生成的 `acceptance/manifest.json`、`acceptance/report.md` 已落库，最终报告绑定该源提交及同一树。
 - 独立复核由现有 Codex Desktop 会话完成，指出 npm provenance 元数据仓库地址、矩阵验证器状态字段一致性与慢速 runner 截止调整的复核边界。对应已处理：`package.json` 的 `repository.url` 对齐实际 GitHub 仓库 `femacs/eliscript`，同步重算 `benchmarks/core-performance-macos-arm64.json` 的源文件摘要与 `source.digest`；矩阵验证器要求命令 `status` 与 `exitCode`/`timedOut` 一致，并新增矛盾状态拒收回归；慢速 runner 时限调整作为门禁变更记录于本节，原断言、输入规模与性能阈值保持不变，放宽后的 archive/fixture 身份、`contracts/stable-compatibility-corpus.json` 身份、`core-suite` 与矩阵合同超时均已同步更新，随后在修复合集提交上执行最终矩阵与 CI 核收。
 - 2026-12-16 后续性能复核：用户明确拒绝继续放大截止，要求修复明显性能退化。对照 v0.1.4 历史 CI 同测试耗时并做本地对照后，确认验收期间多个测试较 v0.1.4 慢约 2–10 倍的根因是 `5afbb8f8` 仅缓存 compiler-owned runtime IR，直接后端对 caller-owned runtime 每次重复 lowering；`bootstrap/backends/managed.eli` 现恢复 caller-owned runtime lowering 缓存，并在每次复用前用完整结构指纹校验全部可达属性、数值特殊值与 span 字段，保留嵌套修改及冻结根后嵌套修改检测。此前 `2cd3d443`、`7bccefd1`、`f569a692`、`09d962d9`、`559e2c82`、`ad871eec` 的慢速 runner 截止放宽已撤回，恢复原始测试截止、历史矩阵策略及 30 分钟 core/matrix 合同超时；仅保留与性能无关的过期期望修正（FEmacs 0.0.4、`femacs/eliscript` 仓库 URL）并重新生成 stable compatibility corpus 与 compiler parity identity。独立复核旧结论中涉及时限放宽的核收部分随撤回作废，待新提交上重新完成最终验收、矩阵与 CI 证据。
+
+## Windows x64 补充验收
+
+[Windows Server 2025 实测](https://github.com/femacs/eliscript/actions/runs/51499649420)已通过，源码提交为 `9dee0f7e`。本次[验收结果](releasing.md#windows-x64-verification)单独记录，不改变上面的版本验收结论。
+
+- [x] 在 Windows 上完成 stage0 到 stage3 的 JavaScript 编译器自举，stage2 与 stage3 产物一致。
+- [x] 用 `npm pack` 打包，在包含空格和中文的独立目录中安装，调用 `eliscript.cmd` 编译中文文件名的源码。
+- [x] 用 Node.js 和 Bun 分别运行 JavaScript 和 WASM，四次结果均为 `42`。
+
+Windows 原生可执行文件输出和编辑器集成仍待验证。

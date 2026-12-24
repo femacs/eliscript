@@ -149,6 +149,29 @@ Select the exhaustive workflow when measurements fit the runner. Cancelled
 and deferred records never count as passes. The default platform job reports
 its platform acceptance separately.
 
+## Windows x64 verification
+
+[Verify Windows](../.github/workflows/verify-windows.yml) is a manual workflow
+on the standard `windows-2025` runner. [The passing run](https://github.com/femacs/eliscript/actions/runs/51499649420)
+tested source commit `9dee0f7e` with GNU Emacs 31.1, Node.js 24.22.3 and Bun 1.4.5.
+The results below apply to that checkout.
+
+- [x] Verify the seed archive checksum and run `bun install --frozen-lockfile`.
+- [x] Build the JavaScript compiler through stage3 and check the stage2/stage3
+  fixed point with the Windows file URL fix for session imports.
+- [x] Pack the current checkout with `npm pack` and install the tarball in a
+  separate consumer directory whose name includes spaces and Chinese characters.
+- [x] Run the installed `eliscript.cmd` on Unicode filenames and generate WASM
+  through the installed release CLI.
+- [x] Run [the consumer fixture](../tests/fixtures/windows-targets.eli) in Node
+  and Bun. Both hosts returned `42` for both the JavaScript and WASM exports.
+
+- [ ] Verify Windows native executable output.
+- [ ] Verify Windows editor integration.
+
+This supplemental run leaves the required release jobs and the retained
+compatibility matrix unchanged.
+
 ## Publication guard
 
 Publication is a separate, explicit action. The manual release workflow calls

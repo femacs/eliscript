@@ -115,6 +115,11 @@ core stabilization and the retained audit are done. Progress is reported from
 acceptance units rather than from elapsed time, in
 [Evidence-derived maturity progress](specs/0122-evidence-derived-maturity-progress.md).
 
+[Windows x64 verification](https://github.com/femacs/eliscript/actions/runs/51499649420) passed at `9dee0f7e`. The JavaScript
+compiler bootstrapped through stage3 on Windows Server 2025. Both Node and Bun
+ran JavaScript and WASM from a locally installed npm package. See the
+[Windows checklist](docs/releasing.md#windows-x64-verification) for the exact scope.
+
 Known gaps, stated rather than implied:
 
 - The Linux x64 compatibility cells are optional in the contract and carry no
